@@ -160,8 +160,16 @@ It was checked against the site on 26 December 2026: a visit to every page, with
 | Water, mist, dust, lamps, shadows, projector | `js/world.js` |
 | People, splashes, sparks | `js/people.js` |
 | Glow, focus, light shafts, colour, grain | `js/glass.js` |
+| How fast the scroll moves through a story (slow while words are there) | `js/pace.js` |
 | Loader, scroll, taps, menu, page change, sharpness | `js/main.js` |
 | Sound (made in code, off until someone taps) | `js/sound.js` |
+
+## Words, buttons and the short version
+**Times.** `data-w` in index.html still says when a text comes and goes in the story. `js/pace.js` then bends the scroll around it: every text stays for at least one swipe, and between two texts there is at most about half a screen without words. `test/visit.py` walks a page swipe by swipe and counts the looks without a word.
+
+**The button at the top** is `#act`. What it says on which page: `ACT` in `js/main.js`. No entry = Join on WhatsApp.
+
+**Short version**: the same words with still pictures (`.flat`), for who wants to read and go. Someone who chose it also has `.short`, kept in the browser until the tab is closed. `test/short.py` walks through it.
 
 ## The works of a week
 **Right now ten dummies hang there**, Dummy work 1 to 10, so everyone can see how it works. `"example": true` in the file makes the page say that they are dummies. When real works come in, put them in their place, take out `"example": true` and the dummy past week, and delete `site/img/dummy-*.webp`. With no works at all the page shows one open place, YOUR WORK.

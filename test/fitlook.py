@@ -16,7 +16,7 @@ async def main():
         if page not in('conduct','privacy'):await g.wait_for_function("__home.films.filter(f=>!f.m.hidden).every(f=>__home.sets[f.n]&&__home.sets[f.n].lived)",timeout=200000)
         if any(x==page+':foot' for x in J):await g.wait_for_function('__home.sets.foot&&__home.sets.foot.lived',timeout=200000)
         await g.evaluate("window.__stop=true");await g.wait_for_timeout(200);await g.evaluate("q=>{__home.q=q;__home.intro=1}",1)
-      await g.evaluate('''([wh,H])=>{const P=__home,D=document.documentElement;let y;if(wh=='foot')y=D.scrollHeight;else if(wh=='menu')y=scrollY;else if(wh.startsWith('y='))y=+wh.slice(2)*H;else{const[n,i]=wh.includes('.')?wh.split('.'):[null,wh],f=P.films.find(f=>!f.m.hidden&&(!n||f.n==n)),w=f.x[i].w,a=Math.max(0,w[1]),z=Math.min(1,w[2]);y=f.top+f.len*(a+z)/2}
+      await g.evaluate('''([wh,H])=>{const P=__home,D=document.documentElement;let y;if(wh=='foot')y=D.scrollHeight;else if(wh=='menu')y=scrollY;else if(wh.startsWith('y='))y=+wh.slice(2)*H;else{const[n,i]=wh.includes('.')?wh.split('.'):[null,wh],f=P.films.find(f=>!f.m.hidden&&(!n||f.n==n)),w=f.x[i].w,a=Math.max(0,w[1]),z=Math.min(1,w[2]);y=f.top+f.len*f.from((a+z)/2)}
         scrollTo({top:y,behavior:'instant'});P.scroll();P.speak();if(P.at=='conduct'||P.at=='privacy')return;const f=P.pick();if(f&&P.sets[f.n]){const S=P.sets[f.n];document.querySelector('#c').classList.add('on');f.p=f.t;S.now&&S.now(Math.max(0,f.t-.02));for(let i=6;i>=0;i--)S.update(f.p,3-i*.05,.05);P.draw(f,.016);P.live=f;P.words(f)}P.close()}''',[wh,H])
       if 0:pass
       if wh=='menu':await g.evaluate("window.__stop=false");await g.click('#mb');await g.wait_for_timeout(2500)

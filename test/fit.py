@@ -17,7 +17,7 @@ async def one(b,s,R):
     c=await b.new_context(viewport={'width':W,'height':H},has_touch=bool(t),is_mobile=bool(t));g=await c.new_page();err=[];g.on('pageerror',lambda e:err.append(str(e)[:120]));await g.add_init_script(QUIET)
     try:
       await g.goto('http://localhost:8150/'+('#'+page if page!='home' else ''));await g.wait_for_function("window.__home&&!document.querySelector('#load')&&!document.documentElement.classList.contains('loading')",timeout=90000);await g.wait_for_timeout(700)
-      stops=await g.evaluate("()=>{const H=__home,S=[['top',0]];for(const f of H.films)if(!f.m.hidden)f.x.forEach(({w},i)=>{const a=Math.max(0,w[1]),z=Math.min(1,w[2]);S.push([f.n+' '+i,f.top+f.len*Math.max(0,Math.min(1,(a+z)/2))])});return S}")
+      stops=await g.evaluate("()=>{const H=__home,S=[['top',0]];for(const f of H.films)if(!f.m.hidden)f.x.forEach(({w},i)=>{const a=Math.max(0,w[1]),z=Math.min(1,w[2]);S.push([f.n+' '+i,f.top+f.len*f.from(Math.max(0,Math.min(1,(a+z)/2)))])});return S}")
       M=await g.evaluate("document.documentElement.scrollHeight-innerHeight");last=stops[-1][1] if len(stops)>1 else 0
       y=last+H if len(stops)>1 else 0
       while y<M:stops.append(['below %d'%(y//H),y]);y+=H*.9
