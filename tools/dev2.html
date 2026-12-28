@@ -1,0 +1,6 @@
+<!DOCTYPE html><meta charset=utf-8><meta name=viewport content="width=device-width"><style>body{margin:0;background:#000}canvas{position:fixed;inset:0;width:100%;height:100%}</style><canvas id=c></canvas><script type=module>
+import {THREE,V3} from './js/util.js';import {Stage} from './js/stage.js';import {mark} from './js/mark.js';
+const st=new Stage(document.querySelector('#c'));const letters=await(await fetch('data/letters.json')).json();const f=mark(st,letters);window.st=st;window.f=f;
+window.size=q=>st.size(innerWidth,innerHeight,q);
+window.look=(p,time=3,cam)=>{if(window.run)for(let i=40;i>0;i--)f.update(p-i*.0016,time-i*.033,.033,window.page);f.update(p,time,.016,window.page);st.draw(f,time);st.r.getContext().finish();return[st.r.info.render.triangles,st.r.info.render.calls,f.who]};window.ready=1;
+</script>

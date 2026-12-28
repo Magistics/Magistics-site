@@ -1,0 +1,6 @@
+// About: the people who run Magistics with him. The list itself stands in index.html (#crew), one line for each person. Someone new: one more line and three pictures, the film gets longer by itself.
+// Times are screens of scroll. A: the first face comes. P: how long each one has the stone. E: the last one goes. N: the whole film
+const A=26.1,P=.42;
+export const crew=(()=>{const L=[...document.querySelectorAll('#crew li:not([data-me])')].map(e=>{const w=e.querySelector('b').textContent.trim().split(/\s+/);return{e,k:e.dataset.k,fig:e.dataset.fig,name:w.join(' '),a:w[0],b:w.slice(1).join(' '),does:e.querySelector('i').textContent}}),E=A+L.length*P,N=E+3.5;
+  // at: a time as it is written in the page, from 0 to 1. One that starts with + counts from the moment the last one goes
+  return{L,A,P,E,N,mid:i=>(A+(i+.5)*P)/N,at:t=>((t.trim()[0]=='+'?E:0)+ +t)/N}})();

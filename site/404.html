@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>This page isn’t here, Magistics</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050506">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<script>
+/* The site is one page, and its parts have addresses like magistics.in/#events. Whoever types magistics.in/events gets there from here. A name we don't have opens the page for wrong links. */
+(function(){var p=location.pathname.split('/').filter(function(x){return/[a-z]{2}/i.test(x)});location.replace('/#'+(p.length?p[p.length-1]:'lost'))})();
+</script>
+<style>
+@font-face{font-family:"Anek Latin Variable";src:url(/fonts/anek.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}
+html{background:#050506;color-scheme:dark}body{margin:0;min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;padding:24px clamp(20px,5.2vw,72px) 9vh;background:linear-gradient(rgba(5,5,6,.5),rgba(5,5,6,0) 14%,rgba(5,5,6,0) 40%,rgba(5,5,6,.92) 72%),url(/img/lost.webp) 50% 0/cover no-repeat #050506;color:#c3c4c7;font:350 18px/1.4 "Anek Latin Variable",system-ui,sans-serif;animation:in .4s 1.2s both}
+@media(min-width:800px) and (orientation:landscape){body{background:linear-gradient(90deg,rgba(5,5,6,.9),rgba(5,5,6,.6) 38%,rgba(5,5,6,0) 62%),url(/img/lost-w.webp) 50% 50%/cover no-repeat #050506}}
+@keyframes in{from{visibility:hidden}to{visibility:visible}}
+svg{width:40px;fill:#f4f4f2;margin-bottom:auto}h1{margin:0;font-weight:290;font-stretch:112%;font-size:clamp(40px,11.4vw,86px);line-height:.95;letter-spacing:-.034em;text-transform:uppercase;color:#f4f4f2}p{margin:13px 0 0}
+a{display:inline-flex;align-items:center;min-height:48px;margin-top:20px;padding:3px 20px 1px;background:#e0202a;color:#fff;font-weight:450;font-size:15.5px;text-decoration:none;align-self:flex-start}a:focus-visible{outline:2px solid #ff5a61;outline-offset:4px}
+</style>
+</head>
+<body>
+<svg viewBox="212 298 644 374" aria-hidden="true"><path d="M635 302V465L509 573V505L323 668H215Z"/><path d="M666 302H823L666 438Z"/><path d="M851 317V668H733V516L666 573V477Z"/><path d="M635 505V668H449Z"/></svg>
+<h1>This page<br>isn’t here.</h1>
+<p>The link may be old, or a letter is missing.</p>
+<a href="/">Back to Home</a>
+</body>
+</html>

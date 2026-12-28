@@ -1,0 +1,196 @@
+/* Magistics. Black ground, one typeface in three widths, hairlines, red only as light. Everything that slants does it at 41 degrees, the slope of the logo. */
+@font-face{font-family:"Anek Latin Variable";src:url(fonts/anek.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}
+:root{color-scheme:dark;--bk:#050506;--wh:#f4f4f2;--tx:#c3c4c7;--q:#8f9196;--ln:rgba(255,255,255,.12);--red:#e0202a;--hot:#ff5a61;--g:clamp(20px,5.2vw,72px);--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--H:100vh;--e:cubic-bezier(.2,.7,.1,1)}
+@supports(height:100lvh){:root{--H:100lvh}}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bk);scrollbar-color:#3a3b3e var(--bk);scrollbar-width:thin;-webkit-text-size-adjust:100%}
+html.loading,html.menu{overflow:hidden}
+body{margin:0;background:var(--bk);color:var(--tx);font:350 16px/1.5 "Anek Latin Variable",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--hot);outline-offset:4px}
+main{outline:none}
+#lvh{position:absolute;top:0;width:0;height:var(--H);pointer-events:none}
+#c{position:fixed;inset:0;width:100%;height:var(--H);display:block;visibility:hidden}
+#c.on{visibility:visible}
+/* two hairlines hold the whole site, like the edge of a drawing. The right one shows how far you are */
+#frame{position:fixed;inset:0;height:var(--H);margin-inline:calc(var(--g)*.5);border-inline:1px solid rgba(255,255,255,.07);pointer-events:none;z-index:13}
+#prog{position:absolute;right:-1px;top:0;width:1px;height:100%;background:linear-gradient(transparent,var(--red) 70%,var(--hot));transform-origin:top;transform:scaleY(var(--p,0))}
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(12px + var(--sat)) var(--g) 12px;pointer-events:none}
+header>*{pointer-events:auto;position:relative}
+header::before,header::after{content:"";position:absolute;inset:0 0 -26px;background:linear-gradient(rgba(5,5,6,.82) 20%,rgba(5,5,6,0));pointer-events:none}
+header::after{z-index:-1;background:linear-gradient(var(--bk) 62%,rgba(5,5,6,0));transition:opacity .3s}.film-on header::after{opacity:0}
+#logo{min-height:44px;display:flex;align-items:center}#logo svg{display:block;width:40px;fill:var(--wh);overflow:visible}
+.steel.film-on header::before{bottom:-12px;background:linear-gradient(rgba(5,5,6,.94) 34%,rgba(5,5,6,0))}/* steel letters pass behind the header here */
+.menu #logo svg{visibility:hidden}.menu header::before,.menu header::after{opacity:0}
+.tools{display:flex;gap:4px}
+.tools button{min-height:44px;padding:0 0 0 16px;font-size:13px;font-stretch:120%;letter-spacing:.05em;color:var(--wh)}
+#snd{color:var(--q)}#snd[aria-pressed=true]{color:var(--wh)}
+#fps{font-size:13px;color:var(--hot);font-variant-numeric:tabular-nums}
+/* type */
+.h{font-weight:290;font-stretch:112%;font-size:clamp(40px,11.4vw,76px);line-height:.93;letter-spacing:-.034em;text-transform:uppercase;color:var(--wh)}
+.h.huge{font-size:clamp(50px,17.6vw,168px);letter-spacing:-.046em;font-weight:250}
+.h.big{font-size:clamp(30px,9vw,84px)}
+.ln{display:block;width:max-content;overflow:hidden;white-space:nowrap;padding:.07em 0 .03em;margin:-.07em 0 0}
+.ln i{display:block;font-style:normal;transform:translateY(calc((1 - clamp(0,var(--k,1)*1.5 - var(--i,0)*.35,1))*114%))}
+.ln.fill i{color:transparent;background:linear-gradient(90deg,var(--wh) calc(var(--f,1)*135% - 35%),rgba(255,255,255,.27) calc(var(--f,1)*135%));-webkit-background-clip:text;background-clip:text}
+.p{max-width:31em;margin-top:13px;font-size:clamp(17px,4.4vw,21px);line-height:1.38;color:var(--tx);text-wrap:pretty}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:20px}
+.acts.all{gap:0 22px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:3px 20px 1px;background:var(--red);color:#fff;font-weight:450;font-stretch:112%;font-size:15.5px;letter-spacing:.005em;transition:background .2s,border-color .2s}
+.btn.line{background:rgba(5,5,6,.5);border:1px solid rgba(255,255,255,.34);color:var(--wh)}
+.lnk{display:inline-block;padding:11px 0 9px;color:var(--wh);background:linear-gradient(var(--hot),var(--hot)) 0 calc(100% - 9px)/100% 1px no-repeat;transition:background-size .35s var(--e)}
+@media(hover:hover){.btn:hover{background:#c4141e}.btn.line:hover{background:rgba(5,5,6,.75);border-color:var(--wh)}.lnk:hover{background-size:0 1px;background-position:100% calc(100% - 9px)}}
+.btn:active{background:#a80f18}.btn.line:active{background:#1b1c1f}
+.hint{position:absolute;right:0;bottom:100%;margin-bottom:22px;padding-right:14px;font-size:13px;font-stretch:118%;color:var(--wh);writing-mode:vertical-rl}
+.hint::after{content:"";position:absolute;right:0;top:0;width:1px;height:46px;background:linear-gradient(var(--wh),var(--wh)) 0 0/1px 40% no-repeat rgba(255,255,255,.2);animation:hint 2.2s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes hint{from{background-position:0 -20px}to{background-position:0 48px}}
+/* a film: the page stays, the scene moves */
+.film{position:relative;height:calc((var(--n) + 1)*var(--H))}
+.film+.sheet{margin-top:calc(var(--H)*-1)}/* the next part slides over the scene, and the words stay put under it */
+.pin{position:sticky;top:0;height:var(--H);overflow:hidden}
+.still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.wait .still{opacity:1}
+.t{position:absolute;left:var(--g);right:var(--g);opacity:var(--k,0);visibility:hidden}
+.t.on{visibility:visible}.t:not(.on) *{pointer-events:none}
+.t>*:not(.h){transform:translateY(calc((1 - var(--k,1))*16px))}
+.low{bottom:calc(var(--H)*.07 + var(--sab))}
+.low::before{content:"";position:absolute;z-index:-1;left:calc(var(--g)*-1);right:calc(var(--g)*-1);top:-130px;bottom:calc(var(--H)*-.09 - var(--sab));background:linear-gradient(rgba(5,5,6,0),rgba(5,5,6,.66) 42%,rgba(5,5,6,.92));pointer-events:none}
+/* a partner's name stands in steel in the scene; the words under it only say what they did. .vh: for screen readers and for the plain version */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cap .p{margin-top:0;max-width:24em;color:var(--wh)}.cap::before{top:-90px}
+.shot{display:none}
+/* sheets: plain black */
+/* not quite solid on purpose: under a solid sheet some browsers leave out the wrong part of the 3D picture, and a black strip stands at the bottom */
+.sheet{position:relative;z-index:5;background:rgba(5,5,6,.997);border-top:1px solid var(--ln)}
+.sheet .in{padding:calc(var(--H)*.13) var(--g);width:100%;max-width:1240px;margin-inline:auto}
+#say{min-height:calc(var(--H)*1.15);display:grid;align-items:center}
+.say{font-weight:280;font-stretch:110%;font-size:clamp(33px,9.3vw,82px);line-height:1.04;letter-spacing:-.034em;color:var(--wh);max-width:15.5em}
+.say b{font-weight:inherit;color:rgba(255,255,255,calc(.2 + .8*var(--o,1)))}
+.first{margin-top:38px;padding-top:20px;border-top:1px solid var(--ln);max-width:none}.first .lnk{display:table}
+/* the end of every page: our name in steel at night. It has a scroll of its own: the scene before it goes dark, this one comes up, the links are there at once and he walks past the letters (js/foot.js) */
+#foot{position:relative;height:calc(var(--H)*1.5);margin-top:calc(var(--H)*-1);pointer-events:none}
+#foot .pin{position:fixed;inset:0 0 auto;height:var(--H);opacity:var(--k,0);visibility:hidden}#foot.on .pin{visibility:visible;pointer-events:auto}
+.night{display:none}.night img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+#foot .pin::after{content:"";position:absolute;inset:auto 0 0;height:96px;background:linear-gradient(rgba(5,5,6,0),rgba(5,5,6,.86) 62%);pointer-events:none}
+#foot .in{position:relative;z-index:2;height:100%;max-width:1384px;margin-inline:auto;display:flex;flex-direction:column;padding:calc(86px + var(--sat)) var(--g) calc(14px + var(--sab))}
+#foot nav{display:grid;grid-template:"pg jo" auto "pg fo" 1fr "hi fo" auto "ma ma" auto/1.32fr 1fr;gap:0 22px}
+.pg{grid-area:pg}.hi{grid-area:hi}.jo{grid-area:jo;margin-bottom:15px}.fo{grid-area:fo}.ma{grid-area:ma;margin-top:14px}
+#foot h2{margin:0 0 5px;font-weight:350;font-size:14px;line-height:1.3;color:var(--q)}.hi h2,.ma h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#foot li a{display:block;width:max-content;max-width:100%;font-size:17.5px;line-height:1.3;color:var(--wh);padding:8px 0 6px}
+#foot .pg a{font-weight:280;font-stretch:112%;font-size:clamp(25px,6.7vw,40px);line-height:1;letter-spacing:-.03em;text-transform:uppercase;padding:.31em 0 .25em}
+.mail{font-size:17.5px}
+.legal{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:auto;font-size:14px;color:var(--q)}.legal>*{padding:10px 0}
+@media(hover:hover){#foot li a:hover,.legal a:hover,.soc a:hover{color:var(--hot)}}
+/* menu: the small logo grows into the big one */
+#menu{position:fixed;inset:0;height:var(--H);z-index:15;background:rgba(5,5,6,var(--mb,1));overflow:auto;overscroll-behavior:contain}
+#menu .in{min-height:100%;padding:calc(84px + var(--sat)) var(--g) calc(22px + var(--sab));display:flex;flex-direction:column;gap:22px;max-width:1240px;margin-inline:auto}
+.map{display:block;width:100%;max-width:560px;max-height:44vh;margin:0 auto;overflow:visible}
+.map path{fill:#0e0f11;stroke:rgba(255,255,255,.5);stroke-width:1.3;vector-effect:non-scaling-stroke;transition:fill .3s,stroke .3s}
+.map a:hover path,.map a:focus-visible path,.map a.hit path{fill:#33060a;stroke:var(--hot)}.map a{outline:none}
+.tags text{fill:var(--wh);font-size:25px;font-weight:350;font-stretch:112%;text-anchor:middle;pointer-events:none}
+#menu .big{margin-top:auto}
+#menu .big a{display:block;font-weight:280;font-stretch:112%;font-size:clamp(26px,7.4vw,48px);line-height:1;letter-spacing:-.03em;text-transform:uppercase;color:var(--wh);padding:.37em 0 .29em;border-top:1px solid var(--ln)}
+.soc{display:flex;flex-wrap:wrap;gap:0 18px;border-top:1px solid var(--ln);padding-top:8px;font-size:15px}.soc a{padding:7px 0}.soc a:first-child{flex-basis:100%}
+.next{margin-top:14px;font-size:14px;color:var(--q)}
+/* loader: a red line draws the logo, the door in it opens, you walk in */
+#load{position:fixed;inset:0;height:var(--H);z-index:30;pointer-events:none}
+#cover{position:absolute;inset:0;background:var(--bk)}
+#load svg{position:absolute;left:50%;top:50%;width:min(56vw,340px);transform:translate(-50%,-50%);overflow:visible}
+#load path{fill:none;stroke:var(--red);stroke-width:var(--sw,4.4);stroke-dasharray:1 1;stroke-dashoffset:1;animation:draw 1.5s cubic-bezier(.6,0,.2,1) forwards}
+#load path:nth-child(2){animation-delay:.14s}#load path:nth-child(3){animation-delay:.28s}#load path:nth-child(4){animation-delay:.42s}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* still working after that: the line keeps running */
+#load.slow path{animation:draw 1.5s cubic-bezier(.6,0,.2,1) forwards,run 2.4s ease-in-out 1s infinite}
+@keyframes run{0%,100%{opacity:1}50%{opacity:.35}}
+/* page change: the stone you tap comes to you */
+#gate{position:fixed;inset:0;width:100%;height:var(--H);z-index:25;pointer-events:none;overflow:visible}
+#gate.busy{animation:run 1.4s ease-in-out .25s infinite}
+#gate path{fill:#0b0c0e;stroke:var(--red);stroke-width:1.6;vector-effect:non-scaling-stroke}
+@media(min-width:800px){
+  .t{right:auto;width:min(46vw,640px)}.t .h.huge{font-size:clamp(90px,12.4vw,190px)}.t .h{font-size:clamp(56px,6.6vw,104px)}.t .h.big{font-size:clamp(48px,5.4vw,88px)}
+  .low{bottom:calc(var(--H)*.10)}.low::before{right:-22vw;top:-46vh;background:linear-gradient(90deg,rgba(5,5,6,.9),rgba(5,5,6,.72) 45%,rgba(5,5,6,0));-webkit-mask:linear-gradient(transparent,#000 48%);mask:linear-gradient(transparent,#000 48%)}
+  .hint{right:auto;left:0;bottom:auto;top:100%;margin:22px 0 0;writing-mode:horizontal-tb;padding:0 0 0 64px}.hint::after{right:auto;left:0;top:.7em;width:50px;height:1px;background:linear-gradient(90deg,var(--wh),var(--wh)) 0 0/40% 1px no-repeat rgba(255,255,255,.2);animation-name:hintx}
+  .sheet .in,#menu .in{padding-inline:max(var(--g),calc(50vw - 620px))}.sheet .in,#menu .in{max-width:none}
+  #menu .in{display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:1fr auto;gap:30px 70px;align-items:center}.map{max-height:62vh;max-width:none}#menu .big{margin:0}.soc{grid-column:1/-1}.soc a:first-child{flex-basis:auto;margin-right:auto}
+  #foot .in{padding-top:104px}#foot nav{grid-template:"pg jo fo ma" auto "pg jo fo hi" 1fr/auto auto auto 1fr;gap:0 clamp(44px,6.2vw,92px)}.jo,.ma{margin:0}.pg ul{display:grid;grid-template:repeat(3,auto)/auto auto;grid-auto-flow:column;gap:0 44px}#foot .pg a{font-size:clamp(28px,2.5vw,40px);padding:.29em 0 .23em}.hi{margin-top:12px}.hi h2,.ma h2{position:static;width:auto;height:auto;clip-path:none}.first .lnk{display:inline-block;margin-left:.6em}}
+@media(min-width:800px) and (orientation:portrait){#foot nav{grid-template:"pg jo fo" auto "ma hi hi" auto/1fr auto auto}.ma,.hi{margin-top:34px}}
+@keyframes hintx{from{background-position:-20px 0}to{background-position:52px 0}}
+@media(max-height:640px) and (max-width:799px){.low{bottom:calc(var(--H)*.05 + var(--sab))}.map{max-height:36vh}#menu .in{gap:12px}}
+/* a phone held sideways */
+@media(max-height:500px) and (min-width:640px){.t .h{font-size:clamp(34px,11.5vh,56px)}.t .h.huge{font-size:clamp(60px,23vh,104px)}.t .h.big{font-size:clamp(30px,10.5vh,48px)}.p{margin-top:8px;font-size:16px}.acts{margin-top:12px}.next{margin-top:6px}.hint{display:none}.low{bottom:calc(var(--H)*.08)}.say{font-size:clamp(28px,11vh,46px)}#foot .in{padding-top:64px;padding-bottom:4px}#foot nav{gap:0 36px}#foot .pg a{font-size:22px}#foot li a,.mail{font-size:15.5px}#foot li a{padding:5px 0 4px}.pg ul{gap:0 26px}.hi{margin-top:0}
+  #menu .in{display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:1fr auto;align-items:center;gap:10px 48px;padding-top:62px}.map{max-height:60vh}#menu .big{margin:0}#menu .big a{font-size:clamp(20px,7vh,30px)}.soc{grid-column:1/-1}}
+/* no 3D on this device, or less motion asked for: still pictures, same words */
+.flat #c,.flat #load,.flat #snd,.bare #mb,.flat .hint,.flat .mv{display:none}.fl{display:none}.flat .fl{display:inline}.flat .film{height:auto}.flat .film+.sheet,.flat #foot{margin-top:0}.flat .pin{position:relative;height:auto;min-height:var(--H);display:flex;flex-direction:column;justify-content:flex-end;gap:44px;padding:calc(var(--H)*.62) var(--g) 60px;overflow:clip}
+.flat .still{opacity:1;height:var(--H);z-index:0}.flat .pin::before{content:"";position:absolute;inset:0 0 auto;height:calc(var(--H) + 1px);background:linear-gradient(rgba(5,5,6,0) 34%,rgba(5,5,6,.88) 66%,var(--bk));z-index:1}.flat .t{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto;opacity:1;visibility:visible;z-index:2}.flat .t *{pointer-events:auto!important}.flat .t::before{display:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.flat .vh{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;font-weight:290;font-stretch:112%;font-size:clamp(30px,8.4vw,56px);line-height:1;letter-spacing:-.03em;text-transform:uppercase;color:var(--wh)}.flat .cap .p{margin-top:9px;color:var(--tx)}
+.flat .shot{display:block;position:relative;z-index:2;margin:26px calc(var(--g)*-1) 0}.flat .shot img{display:block;width:100%;height:min(calc(var(--H)*.72),108vw);object-fit:cover;object-position:50% 22%}
+/* a number that counts what the scene has */
+.num{font-variant-numeric:tabular-nums}
+@media(min-width:800px){#lift .p,#spot .p{max-width:24em}}
+/* About: on a wide screen the words stand over the heads of the crowd, not across them */
+@media(min-width:640px) and (orientation:landscape){html:not(.flat) #first .up{bottom:calc(var(--H)*.29)}html:not(.flat) #first .up::before{bottom:calc(var(--H)*-.30)}#first .p{max-width:min(24em,44vw)}}
+/* About, the team: one after another in the stone, then side by side. The row of small lamps shows whose turn it is, a tap goes there */
+.t.one .h{font-size:clamp(34px,10.2vw,62px)}
+.dots{display:flex;max-width:430px;margin:16px -4px calc(var(--H)*-.02)}
+.dots button{flex:1;height:44px;display:grid;place-items:center}
+.dots button::before{content:"";width:5px;height:5px;border-radius:50%;background:#777a80;transition:background .3s,box-shadow .3s,transform .3s}
+.dots .on::before{background:#fff;transform:scale(1.4);box-shadow:0 0 8px 2px rgba(255,236,215,.8),0 0 22px 7px rgba(255,226,196,.35)}
+@media(hover:hover){.dots button:hover::before{background:#fff}}
+.t.wall{right:var(--g);width:auto}.wall{top:calc(72px + var(--sat));bottom:calc(var(--H)*.05 + var(--sab));display:grid;grid-template-rows:minmax(0,1fr) auto auto}
+.wall::before{content:"";position:absolute;z-index:-1;inset:-120px calc(var(--g)*-1) -20vh;background:rgba(5,5,6,.8);pointer-events:none}
+.wall ul{order:-1;min-height:0;display:grid;grid-template:repeat(4,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:10px}
+.wall li{position:relative;display:flex;flex-direction:column;min-height:0;cursor:pointer}
+.wall img{display:block;flex:1;min-height:0;width:100%;height:0;object-fit:cover;object-position:50% 30%}
+.wall b{margin-top:6px;font-weight:350;font-size:12.5px;line-height:1.18;color:var(--wh)}.wall b span{display:block;color:var(--q)}.wall i{display:none;font-style:normal;color:var(--q)}
+.wall li::after{content:"";position:absolute;inset:0;background:#050506;opacity:calc(1 - clamp(0,var(--f,1)*21 - var(--j,0),1));pointer-events:none}
+.wall .h{margin-top:16px}.wall .acts{margin-top:4px}
+@media(max-height:680px) and (max-width:639px){.wall ul{grid-template:repeat(3,minmax(0,1fr))/repeat(4,minmax(0,1fr));gap:9px 8px}.wall b{font-size:12px}.wall b span{white-space:nowrap;font-stretch:86%}}
+@media(min-width:640px) and (orientation:landscape){.t.wall{right:var(--g);width:auto;top:calc(96px + var(--sat));bottom:calc(var(--H)*.10);grid-template:minmax(0,1fr) auto auto/minmax(0,4fr) minmax(0,7fr);column-gap:4vw}
+  .wall ul{grid-area:1/2/4/3;grid-template:repeat(2,minmax(0,1fr))/repeat(6,minmax(0,1fr));gap:22px 14px}.wall .h{grid-area:2/1}.wall .acts{grid-area:3/1}.wall b{font-size:15px}.wall b span{color:inherit}.wall i{display:block;min-height:2.6em;margin-top:2px;font-size:13px;line-height:1.3}}
+@media(max-height:500px) and (min-width:640px){.t.wall{top:62px;bottom:18px}.wall ul{gap:8px}.wall b{font-size:12px}.wall b span{color:var(--q);white-space:nowrap;font-stretch:82%}.wall i{display:none}.t.one .h{font-size:clamp(30px,11vh,48px)}.dots{margin-top:4px}}
+.wall .h{outline:none}.flat .one{display:none}.flat .t.wall{display:block;top:auto;right:auto;bottom:auto}.flat .wall ul{display:grid;grid-template:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px;margin-top:22px}.flat .wall li{display:block;cursor:auto}.flat .wall li::after{display:none}.flat .wall img{height:auto;aspect-ratio:384/340}.flat .wall b{display:block;margin-top:9px;font-size:18px}.flat .wall b span{display:block;color:inherit}.flat .wall i{display:block;margin-top:3px;font-size:15px;line-height:1.3}.flat .wall .acts{margin-top:18px}
+@media(min-width:700px){.flat .wall ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 20px}}
+/* a page inside a page: a smaller name on the same line of the menu */
+#menu .two{display:flex;align-items:baseline;gap:18px;border-top:1px solid var(--ln)}#menu .two a{border-top:0}#menu .two a:first-child{flex:1}#menu .big .sub{font-size:16px;font-weight:350;letter-spacing:0;text-transform:none;padding:12px 0 8px}
+/* the works of a week */
+.flat .shot.wk{margin-inline:0}.flat .shot.wk img{width:auto;max-width:100%;height:auto;max-height:calc(var(--H)*.78)}
+.ex{margin-top:9px;max-width:24em;font-size:15px;color:var(--q);text-wrap:balance}.ex:empty{display:none}
+.work .h.big{font-size:clamp(26px,7.6vw,52px);line-height:1;text-wrap:balance;overflow-wrap:anywhere}.work .p{margin-top:9px}.work .acts{margin-top:6px}
+html:not(.flat) .past{min-height:calc(var(--H) + 2px)}/* it has to cover the whole scene before the footer comes up behind it */.past .h{margin-bottom:30px}.past h3{margin:34px 0 4px;font-size:15px;font-weight:350;color:var(--q)}.past li{display:flex;flex-wrap:wrap;gap:2px 18px;justify-content:space-between;padding:13px 0 11px;border-top:1px solid var(--ln);font-size:18px}.past li a,.past li b{color:var(--wh);font-weight:inherit}.past li span{color:var(--q)}
+/* the two text pages: no scene, only words. One column on a phone; on a wide screen the name of a part stays on the left while you read it */
+@property --b{syntax:"<number>";inherits:true;initial-value:1}
+@property --l{syntax:"<number>";inherits:true;initial-value:1}
+.words #snd{display:none}/* where a page ends in black words, the last of them slides up like a curtain and the night is behind it: on the text pages and on the plain version as a picture */
+.after #foot{margin-top:0;z-index:1}.words #foot,.flat #foot{height:auto;pointer-events:auto}.words #foot .pin,.flat #foot .pin{position:relative;opacity:1;visibility:visible;overflow:hidden}.words .night,.flat .night,.wait .night{display:block}.words #foot{position:sticky;bottom:0;z-index:1;margin-top:0}
+.flat #foot .pin{display:block;padding:0;min-height:0}.flat #foot .pin::before{display:none}.flat #foot h2{letter-spacing:0}
+.txt{scroll-margin-top:34px}.txt .in{padding-block:calc(var(--H)*.085)}
+.txt.top{border-top:0}.txt.top .in{min-height:calc(var(--H)*.92);display:flex;flex-direction:column;justify-content:flex-end;padding-top:calc(104px + var(--sat));padding-bottom:calc(var(--H)*.06)}
+.txt h1 span,.txt h1 b{display:block;width:max-content;font-weight:inherit}.txt .h{text-wrap:balance}.txt .h.huge{font-size:clamp(50px,17.4vw,168px)}#m-privacy .h.huge{font-size:clamp(56px,20.6vw,168px)}.txt h2{outline:none}/* a link to a part puts the reading place on its name, for screen readers */
+.txt:not(.top) .h{font-size:clamp(32px,9vw,46px);line-height:.98}.txt h2+*{margin-top:30px}
+.txt p{max-width:31em;font-size:18px;text-wrap:pretty}.txt p+p{margin-top:16px}
+.txt .lead{max-width:21em;font-size:clamp(21px,5.7vw,28px);line-height:1.3;font-weight:300;color:var(--wh);text-wrap:balance}
+.txt h1+.lead{margin-top:26px}.txt p.acts{margin-top:18px}.txt p.ex{margin-top:12px;font-size:15px}.txt .ex+p{margin-top:30px}
+.in-text{display:inline;padding:6px 0 1px;background-position:0 100%}@media(hover:hover){.in-text:hover{background-position:100% 100%}}
+.rows,.steps{margin:0;padding:0;list-style:none}.rows>div,.steps li{padding:17px 0 15px;border-top:1px solid var(--ln)}
+.rows dt{font-size:20px;line-height:1.3;color:var(--wh)}.rows dd{margin:5px 0 0;max-width:34em;font-size:17px;text-wrap:pretty}
+.steps{counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;font-size:18px;text-wrap:pretty}.steps li::before{content:counter(s);font-weight:280;font-stretch:110%;font-size:36px;line-height:.86;color:var(--wh)}
+/* a line of light. Its end runs along the rule while you scroll past it, and the words of the rule fill with light. --l: how far it is */
+.ray::before,.lines li::before{content:"";--x:calc(var(--l,1)*(100% + 200px) - 100px);position:absolute;inset:-15px 0 auto;height:29px;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.62) calc(var(--x) - 90px),var(--hot) var(--x),var(--ln) var(--x)) 0 50%/100% 1px no-repeat,radial-gradient(70px 8px at var(--x) 50%,rgba(255,84,90,.8),rgba(224,32,42,.3) 38%,rgba(224,32,42,0))}
+.lines li{position:relative;padding:25px 0 23px;font-weight:280;font-stretch:110%;font-size:clamp(25px,7vw,42px);line-height:1.12;letter-spacing:-.028em;color:var(--wh);text-wrap:balance}
+.lines b{font-weight:inherit;color:rgba(255,255,255,calc(.3 + .7*var(--o,1)))}
+.ray{position:relative;height:1px;margin:30px calc(var(--g)*-.5) 26px}.ray::before{animation:ray 1.9s cubic-bezier(.5,0,.15,1) .3s backwards}
+@keyframes ray{from{--l:0}}
+/* a stone lies on the words and slides off along the slope of the logo, and light comes out under its edge. --b: how far it is */
+.bar{--x:calc(var(--b,1)*(100% + 1.5em));position:relative;display:block;width:max-content;isolation:isolate}.bar::before,.bar::after{content:"";position:absolute;pointer-events:none}
+.bar::after{inset:.03em -.06em .1em;background:linear-gradient(139deg,rgba(255,90,97,0) calc(var(--x) - .05em),var(--hot) calc(var(--x) - .02em),var(--hot) var(--x),#3c3e43 var(--x),#17181a 100%)}
+.bar::before{--y:calc(var(--b,1)*(100% + .23em) + .635em);inset:-.42em -.51em -.35em;z-index:-1;opacity:calc((1 - var(--b,1))*5);background:linear-gradient(139deg,rgba(224,32,42,0) calc(var(--y) - 1.7em),rgba(224,32,42,.28) calc(var(--y) - .7em),rgba(224,32,42,.95) var(--y),rgba(224,32,42,0) calc(var(--y) + .5em));-webkit-mask:linear-gradient(transparent,#000 .5em calc(100% - .5em),transparent),linear-gradient(90deg,transparent,#000 .6em calc(100% - .6em),transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 .5em calc(100% - .5em),transparent),linear-gradient(90deg,transparent,#000 .6em calc(100% - .6em),transparent);mask-composite:intersect}
+h1 .bar{animation:bare 1.5s cubic-bezier(.6,0,.2,1) .55s backwards}
+@keyframes bare{from{--b:0}}
+.bars{margin-bottom:34px}.bars li{padding:17px 0 11px;border-top:1px solid var(--ln)}.bars .bar{font-weight:290;font-stretch:112%;font-size:clamp(38px,11.6vw,72px);line-height:.95;letter-spacing:-.036em;text-transform:uppercase;color:var(--wh)}
+.loading .ray::before,.loading .bar{animation-play-state:paused}
+@media(min-width:800px){.txt h1 b{display:inline}.txt.top .h.huge{font-size:clamp(56px,9.2vw,150px)}#m-privacy .top .h.huge{font-size:clamp(90px,14vw,220px)}
+  .txt:not(.top) .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);column-gap:70px;align-items:start}.txt h2{position:sticky;top:104px}.txt h2+*{margin-top:0}.txt:not(.top) .h{font-size:clamp(30px,3.6vw,46px)}.lines li{font-size:clamp(27px,3.3vw,42px)}.bars .bar{font-size:clamp(40px,5.5vw,72px)}}
+@media(max-height:500px) and (min-width:640px){.txt h1 b{display:inline}.txt.top .h.huge{font-size:clamp(40px,17vh,68px)}#m-privacy .top .h.huge{font-size:clamp(60px,24vh,104px)}.txt h2{top:84px}.ray{margin-block:20px 18px}}
+/* the page for wrong links: its floor is lit, so the shade behind the words goes all the way down */
+#lost .low::before{bottom:calc(var(--H)*-.12 - var(--sab))}

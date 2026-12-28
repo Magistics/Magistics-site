@@ -1,0 +1,20 @@
+# system and installed packages
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+.env*
+.vercel/
+.netlify/
+
+# private: business details, raw photos and face measurements never go into the repository
+private/
+*.private.md
+PRIVATE*
+make/face/
+make/team/faces.json
+
+# test pages belong in tools, not on the website
+site/dev*

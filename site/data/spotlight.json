@@ -1,0 +1,19 @@
+{"example":true,
+"week":"Example week",
+"works":[
+{"title":"Chair no. 4","name":"Example name","domain":"Woodwork","link":"","image":"img/ex-chair.webp"},
+{"title":"Last tram","name":"Example name","domain":"Music","link":"","image":"img/ex-cover.webp"},
+{"title":"Open air film night","name":"Example name","domain":"Design","link":"","image":"img/ex-poster.webp"},
+{"title":"Small rover","name":"Example name","domain":"Robotics","link":"","image":"img/ex-rover.webp"},
+{"title":"Block print no. 2","name":"Example name","domain":"Textile","link":"","image":"img/ex-cloth.webp"},
+{"title":"Seat finder","name":"Example name","domain":"Tech","link":"","image":"img/ex-app.webp"},
+{"title":"The ninth floor","name":"Example name","domain":"Writing","link":"","image":"img/ex-story.webp"},
+{"title":"Three pots","name":"Example name","domain":"Pottery","link":"","image":"img/ex-pots.webp"},
+{"title":"Fog over the river","name":"Example name","domain":"Illustration","link":"","image":"img/ex-fog.webp"},
+{"title":"Small island","name":"Example name","domain":"Games","link":"","image":"img/ex-island.webp"}],
+"past":[
+{"week":"Example of a past week","works":[
+{"title":"Rain on tin","name":"Example name","domain":"Photography","link":""},
+{"title":"Salt and lime","name":"Example name","domain":"Cooking","link":""},
+{"title":"A letter home","name":"Example name","domain":"Film","link":""},
+{"title":"Paper birds","name":"Example name","domain":"Craft","link":""}]}]}

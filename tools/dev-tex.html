@@ -1,0 +1,8 @@
+<!DOCTYPE html><meta charset=utf-8><body style="margin:0;background:#333"><canvas id=c width=2048 height=1024></canvas><script type=module>
+import {THREE} from './js/util.js';import {textures} from './js/tex.js';
+const r=new THREE.WebGLRenderer({canvas:document.querySelector('#c'),preserveDrawingBuffer:true});r.outputColorSpace=THREE.LinearSRGBColorSpace;r.setSize(2048,1024,false);const t0=performance.now();const T=textures(r);r.getContext().finish();window.ms=performance.now()-t0;
+const sc=new THREE.Scene(),cam=new THREE.OrthographicCamera(0,4,2,0,-1,1);const add=(t,x,y,s,fs)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(s,s),new THREE.ShaderMaterial({uniforms:{t:{value:t}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 vUv;uniform sampler2D t;void main(){vec4 a=texture2D(t,vUv);'+fs+'}'}));m.position.set(x+s/2,y+s/2,0);sc.add(m)};
+add(T.granite,0,0,2,'gl_FragColor=vec4(a.rrr*1.5,1.);');
+add(T.raw,2,0,2,'vec3 n=vec3(a.rg*2.-1.,0.);n.z=sqrt(max(1.-dot(n.xy,n.xy),0.));float l=max(dot(n,normalize(vec3(-.8,.5,.45))),0.);gl_FragColor=vec4(pow(vec3(l*a.a*.6+.02*a.a),vec3(1./2.2)),1.);');
+r.render(sc,cam);window.ok=1;window.show=(w)=>{sc.clear();if(w=='waves'){add(T.waves,0,0,2,'gl_FragColor=vec4(a.rgb,1.);');add(T.waves,2,0,2,'vec2 g=(a.rg-.5)*3.;float s=pow(max(dot(normalize(vec3(-g,1.)),normalize(vec3(.3,.5,.6))),0.),60.);gl_FragColor=vec4(vec3(s),1.);')}else{add(T.granite,0,0,2,'gl_FragColor=vec4(a.ggg*2.,1.);');add(T.granite,2,0,2,'gl_FragColor=vec4(a.bbb,1.);')}r.render(sc,cam)};
+</script>
