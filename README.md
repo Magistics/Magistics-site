@@ -127,8 +127,7 @@ Code of conduct and Privacy. Only words, no scene. On the first one every rule i
 It was checked against the site on 26 December 2026: a visit to every page, with a light left on Community and on Events, asks only its own server, sets no cookie, and stores two small things in the browser (`magistics-light`, `magistics-lights`).
 
 ## Before the site goes live
-0. On Vercel: take the line with X-Robots-Tag out of `site/vercel.json`. It keeps search engines away until the launch.
-1. Take the ten example works out (see The works of a week).
+1. Put real works in place of the ten dummy works (see The works of a week).
 2. Read the code of conduct and the privacy page once more, together with whoever answers the mails. The privacy page promises an answer within 30 days, and that a partner only gets someone's details with a yes from that person.
 3. Put the host, the full name and the date into the privacy page.
 4. Decide who reads the reports that come to magistics.contact@gmail.com, and who steps in when a report is about that person.
@@ -148,7 +147,7 @@ It was checked against the site on 26 December 2026: a visit to every page, with
 | Spotlight film: the ring, the works, the things in the air, votes, camera | `js/spot.js` (tables FIG, THING, WAY, BACK, LK, DK, MOOD). Times are in screens of scroll |
 | Spotlight, the words and their times | `make/spotlight.py` writes them into `index.html` |
 | The works of the week, past weeks, the sheet they can come from, how long the walk takes | `js/week.js`, `data/spotlight.json` |
-| The ten example works | `make/examples` (drawn by code, four of them rendered in Blender), `img/ex-*.webp` |
+| The ten dummy works | `make/dummy.py`, `img/dummy-*.webp` |
 | Lines of light, the crowd far away | `js/rays.js` |
 | Partners film: names, metal, camera, the four ways, the open place | `js/wall.js` (tables ROWS, FLOW, WAY, MOOD, POST) |
 | About film: the block and its layers, the people of each year, light, camera, his photo | `js/first.js` (tables CUTS, WAY, SUN, SWEEP, LAMP, HE, WHO, THERE) |
@@ -165,7 +164,7 @@ It was checked against the site on 26 December 2026: a visit to every page, with
 | Sound (made in code, off until someone taps) | `js/sound.js` |
 
 ## The works of a week
-**Right now ten examples hang there**, so the team can see how it works. They are made up: titles, pictures and the one past week. Every name says "Example name", every picture has a tag, and `"example": true` in the file makes the page say so too. Before the site goes live, take them out: put `{"week": "", "works": [], "past": []}` into `site/data/spotlight.json` and delete `site/img/ex-*.webp`. Then the page shows one open place, YOUR WORK, until the first real week is in.
+**Right now ten dummies hang there**, Dummy work 1 to 10, so everyone can see how it works. `"example": true` in the file makes the page say that they are dummies. When real works come in, put them in their place, take out `"example": true` and the dummy past week, and delete `site/img/dummy-*.webp`. With no works at all the page shows one open place, YOUR WORK.
 
 Two ways to put in real works.
 
@@ -230,13 +229,3 @@ Black, stone, steel, white text. Red #E0202A only as light, one red button per s
 - The body shapes are CC0 (MakeHuman), the walk is CC0 (Quaternius). `data/me.json` is one of these figures too, only loaded for About.
 - The T-shirts are real cloth: `make/cloth/shirt.c` hangs them on a hanger, `make/shirt.py` packs the result. Only needed if the cut of the shirt changes.
 - The people far away are the same bodies with few triangles (`make/far.py`). Close to the camera full figures stand in for them.
-
-## What is in this repository
-| Folder | What |
-|---|---|
-| `site` | The website. This is the only folder that goes to the host |
-| `make` | Scripts that made the stones, letters, people, pictures and the footer. The site runs without them |
-| `test` | Scripts that open the pages and take pictures or measure speed |
-| `tools` | Small test pages for single scenes. Some scripts in `test` and `make` need them: copy them into `site` first, and take them out again before the site goes online |
-
-Left out on purpose: the raw portrait photos and the face measurements (`make/face`, `make/team/faces.json`). The finished pictures are in `site/img`. Many scripts in `make` and `test` still have folder paths of the machine they were written on in their first lines. Change those before running them.
