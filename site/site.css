@@ -27,7 +27,7 @@ header::after{z-index:-1;background:linear-gradient(var(--bk) 62%,rgba(5,5,6,0))
 #snd{color:var(--q)}#snd[aria-pressed=true]{color:var(--wh)}
 #fps{font-size:13px;color:var(--hot);font-variant-numeric:tabular-nums}
 /* type */
-.h{font-weight:290;font-stretch:112%;font-size:clamp(40px,11.4vw,76px);line-height:.93;letter-spacing:-.034em;text-transform:uppercase;color:var(--wh)}
+.h{font-weight:290;font-stretch:112%;font-size:clamp(34px,11.4vw,76px);line-height:.93;letter-spacing:-.034em;text-transform:uppercase;color:var(--wh)}
 .h.huge{font-size:clamp(50px,17.6vw,168px);letter-spacing:-.046em;font-weight:250}
 .h.big{font-size:clamp(30px,9vw,84px)}
 .ln{display:block;width:max-content;overflow:hidden;white-space:nowrap;padding:.07em 0 .03em;margin:-.07em 0 0}
@@ -116,6 +116,10 @@ header::after{z-index:-1;background:linear-gradient(var(--bk) 62%,rgba(5,5,6,0))
 @media(min-width:800px) and (orientation:portrait){#foot nav{grid-template:"pg jo fo" auto "ma hi hi" auto/1fr auto auto}.ma,.hi{margin-top:34px}}
 @keyframes hintx{from{background-position:-20px 0}to{background-position:52px 0}}
 @media(max-height:640px) and (max-width:799px){.low{bottom:calc(var(--H)*.05 + var(--sab))}.map{max-height:36vh}#menu .in{gap:12px}}
+/* a tablet: the names in the menu get smaller, so there is room for the second name on a line */
+@media(min-width:800px) and (max-width:1000px){#menu .in{column-gap:48px}#menu .big a{font-size:4.4vw}}
+/* on a tablet held sideways the words of this part stand close to the lines of light: a shorter line and a darker ground */
+@media(min-width:800px) and (max-width:1200px) and (orientation:landscape){html:not(.flat) #lift .talk .p{max-width:18.5em}.talk::before{background:linear-gradient(90deg,rgba(5,5,6,.95),rgba(5,5,6,.9) 66%,rgba(5,5,6,0))}}
 /* a phone held sideways */
 @media(max-height:500px) and (min-width:640px){.t .h{font-size:clamp(34px,11.5vh,56px)}.t .h.huge{font-size:clamp(60px,23vh,104px)}.t .h.big{font-size:clamp(30px,10.5vh,48px)}.p{margin-top:8px;font-size:16px}.acts{margin-top:12px}.next{margin-top:6px}.hint{display:none}.low{bottom:calc(var(--H)*.08)}.say{font-size:clamp(28px,11vh,46px)}#foot .in{padding-top:64px;padding-bottom:4px}#foot nav{gap:0 36px}#foot .pg a{font-size:22px}#foot li a,.mail{font-size:15.5px}#foot li a{padding:5px 0 4px}.pg ul{gap:0 26px}.hi{margin-top:0}
   #menu .in{display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:1fr auto;align-items:center;gap:10px 48px;padding-top:62px}.map{max-height:60vh}#menu .big{margin:0}#menu .big a{font-size:clamp(20px,7vh,30px)}.soc{grid-column:1/-1}}
@@ -153,6 +157,8 @@ header::after{z-index:-1;background:linear-gradient(var(--bk) 62%,rgba(5,5,6,0))
 @media(min-width:700px){.flat .wall ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 20px}}
 /* a page inside a page: a smaller name on the same line of the menu */
 #menu .two{display:flex;align-items:baseline;gap:18px;border-top:1px solid var(--ln)}#menu .two a{border-top:0}#menu .two a:first-child{flex:1}#menu .big .sub{font-size:16px;font-weight:350;letter-spacing:0;text-transform:none;padding:12px 0 8px}
+/* very short links: a finger gets more room than the letters take */
+a[href*="//x.com/"],a[href^="tel:"]{position:relative}a[href*="//x.com/"]::after,a[href^="tel:"]::after{content:"";position:absolute;inset:-5px -17px}a[href^="tel:"]::after{inset:-9px -13px}
 /* the works of a week */
 .flat .shot.wk{margin-inline:0}.flat .shot.wk img{width:auto;max-width:100%;height:auto;max-height:calc(var(--H)*.78)}
 .ex{margin-top:9px;max-width:24em;font-size:15px;color:var(--q);text-wrap:balance}.ex:empty{display:none}
