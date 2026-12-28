@@ -127,6 +127,7 @@ Code of conduct and Privacy. Only words, no scene. On the first one every rule i
 It was checked against the site on 26 December 2026: a visit to every page, with a light left on Community and on Events, asks only its own server, sets no cookie, and stores two small things in the browser (`magistics-light`, `magistics-lights`).
 
 ## Before the site goes live
+0. On Vercel: take the line with X-Robots-Tag out of `site/vercel.json`. It keeps search engines away until the launch.
 1. Take the ten example works out (see The works of a week).
 2. Read the code of conduct and the privacy page once more, together with whoever answers the mails. The privacy page promises an answer within 30 days, and that a partner only gets someone's details with a yes from that person.
 3. Put the host, the full name and the date into the privacy page.
