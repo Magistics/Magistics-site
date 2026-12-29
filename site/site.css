@@ -24,7 +24,8 @@ header::after{z-index:-1;background:linear-gradient(var(--bk) 62%,rgba(5,5,6,0))
 .menu #logo svg{visibility:hidden}.menu header::before,.menu header::after{opacity:0}
 .tools{display:flex;gap:4px}
 .tools button{min-height:44px;padding:0 0 0 16px;font-size:13px;font-stretch:120%;letter-spacing:.05em;color:var(--wh)}
-#snd{color:var(--q)}#snd[aria-pressed=true]{color:var(--wh)}
+/* sound: a speaker in the shapes of the logo. Off = a line through it, on = its two lines move */
+.tools #snd{display:grid;place-items:center;width:48px;padding:0}#snd svg{display:block;width:28px;height:24px;fill:currentColor;overflow:visible}#snd .no{fill:none;stroke:currentColor;stroke-width:1.9;filter:drop-shadow(0 2.6px 0 #050506) drop-shadow(0 -2.6px 0 #050506)}#snd .w{transform-origin:50% 12px;opacity:0;transition:opacity .25s}#snd[aria-pressed=true] .w{opacity:1;animation:wv .62s ease-in-out infinite alternate}#snd[aria-pressed=true] .w~.w{animation-duration:.86s}#snd[aria-pressed=true] .no{display:none}@keyframes wv{from{transform:scaleY(.42)}to{transform:scaleY(1)}}
 #fps{font-size:13px;color:var(--hot);font-variant-numeric:tabular-nums}
 /* type */
 .h{font-weight:290;font-stretch:112%;font-size:clamp(34px,11.4vw,76px);line-height:.93;letter-spacing:-.034em;text-transform:uppercase;color:var(--wh)}

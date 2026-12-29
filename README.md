@@ -169,6 +169,8 @@ It was checked against the site on 26 December 2026: a visit to every page, with
 
 **The button at the top** is `#act`. What it says on which page: `ACT` in `js/main.js`. No entry = Join on WhatsApp.
 
+**The sound icon** stands in the top bar left of that button (`#snd` in index.html). It is drawn only in the directions of the logo: upright, level and its slope. A line through it = off, moving lines = on. Pages without sound (the short version, the two text pages) do not show it. `test/bar.py out.jpg` checks the bar on every page and size.
+
 **Short version**: the same words with still pictures (`.flat`), for who wants to read and go. Someone who chose it also has `.short`, kept in the browser until the tab is closed. `test/short.py` walks through it.
 
 **First screens of the short version**: `HERO` in `js/main.js` (button, place of the light, text for screen readers), pictures from `make/heroes.py` as `img/hero-*.webp`.
