@@ -6,12 +6,12 @@ p='site/index.html';s=open(p).read()
 wk=open('site/js/week.js').read();BASE,EACH=(float(re.search(k+r'=([\d.]+)',wk).group(1)) for k in('BASE','EACH'));N=BASE+EACH # without works you stop once, at the open place
 w=lambda *q:','.join('%g'%x for x in q)
 def h(a,b=None,tag='h2'):return f'<{tag} class="h"><span class="ln" style="--i:0"><i>{a}</i></span>'+(f' <span class="ln fill" style="--i:1"><i>{b}</i></span>' if b else '')+f'</{tag}>'
-def shot(n,alt):return f'<picture class="shot"><source media="(min-width:800px) and (orientation:landscape)" srcset="img/spot-{n}-w.webp"><img src="img/spot-{n}.webp" alt="{alt}" loading="lazy"></picture>'
+def shot(n,alt):return f'<picture class="shot"><source media="(min-width:560px) and (orientation:landscape)" srcset="img/spot-{n}-w.webp"><img src="img/spot-{n}.webp" alt="{alt}" loading="lazy"></picture>'
 def t(q,inner,extra='',cap=False):return f'<div class="t low{" cap" if cap else ""}" data-w="{w(*q)}"{extra}>{inner}</div>'
 from urllib.parse import quote
 MAIL='mailto:magistics.contact@gmail.com?subject=Spotlight&amp;body='+quote('Title:\nYour name:\nYour domain:\nLink to the work:\nPicture: (add it to this mail)\n\nYes, you can show it with my name on your site and your socials.')
 WA='https://chat.whatsapp.com/IEFPkoRtlfPBtX2FGXZCHs'
-X=f'<main id="m-spotlight" data-at="spotlight" data-title="Spotlight, Magistics" hidden>\n<section class="film" id="spot" style="--n:{N:g}"><div class="pin"><picture><source media="(min-width:800px) and (orientation:landscape)" srcset="img/spot-w.webp"><img class="still" src="img/spot.webp" alt="Ten black stones stand in a ring at night. In their middle a thousand people hold up lights, and the lights write the word Spotlight in the air" loading="lazy"></picture>'
+X=f'<main id="m-spotlight" data-at="spotlight" data-title="Spotlight, Magistics" hidden>\n<section class="film" id="spot" style="--n:{N:g}"><div class="pin"><picture><source media="(min-width:560px) and (orientation:landscape)" srcset="img/spot-w.webp"><img class="still" src="img/spot.webp" alt="Ten black stones stand in a ring at night. In their middle a thousand people hold up lights, and the lights write the word Spotlight in the air" loading="lazy"></picture>'
 X+=t((-.02,-.01,1.0,1.35),'<h1 class="vh">Spotlight</h1><p class="p">Every week, up to ten works from our community hang here, one on each stone. Want yours here? Send it in.</p><p class="hint" aria-hidden="true">Scroll</p>',' data-first',True)
 X+=shot('open','One of the stones up close. A frame of small lights on it says: your work')+t((0,0,0,0),h('Your work','hangs here.')+'<p class="p">One stone for each work, for a week, with its title, your name, your domain and a link.</p>',' data-stop')
 X+=t((3.5,3.7,4.25,4.45),h('This is how','it gets there.')+'<p class="p" hidden></p>',' data-how')

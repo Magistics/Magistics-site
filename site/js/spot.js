@@ -1,4 +1,5 @@
 // Spotlight. Ten black stones stand in a ring around a thousand people, and on each stone hangs one work of the week. You fly in over the wall and walk from work to work. Then the lights of the people show how a work gets there: they draw a chair, a song, a robot, they become votes, and one empty stone waits for yours.
+import {image} from './again.js';
 import {THREE,V2,V3,path,ss,io,lerp,clamp,rng} from './util.js';
 import {U,mat,ADD,mist,dust,box,lamp,dark,water} from './world.js';
 import {cut,stone} from './stone.js';
@@ -32,7 +33,7 @@ export const spot=async(stage,L,J,W)=>{const scene=new THREE.Scene(),haze=dust(3
   let loading;const load=()=>loading??=(async()=>{await document.fonts.load(TYPE(100)).catch(()=>{});
     // the open place says so, in light
     if(K>k){const[c1,g]=canvas(640,800);g.fillStyle='#17171a';g.fillRect(0,0,640,800);g.fillStyle='#fff';g.textAlign='center';g.font=TYPE(128);g.fillText('YOUR',320,388);g.fillText('WORK',320,510);const u=cards[SJ(k)].u;u.tI.value=tex(c1);u.uHas.value=1}
-    await Promise.all(pics.map(async pc=>{const wk=W.works[pc.j];try{if(!wk.image)throw 0;const i=new Image();i.crossOrigin='anonymous';i.src=wk.image;await i.decode();hang(pc,i,i.naturalWidth,i.naturalHeight)}catch(e){if(e)console.warn('no picture:',wk.title);hang(pc,plate(wk.title),800,1000)}}))})();
+    await Promise.all(pics.map(async pc=>{const wk=W.works[pc.j];try{if(!wk.image)throw 0;const i=await image(wk.image,true);hang(pc,i,i.naturalWidth,i.naturalHeight)}catch(e){if(e)console.warn('no picture:',wk.title);hang(pc,plate(wk.title),800,1000)}}))})();
   const F=water(stage.glass);F.material.defines={LIFT:1};scene.add(F,haze);const fog=mist([64,122,180,238,296].map((a,i)=>({x:58*Math.sin(a*D),z:58*Math.cos(a*D),w:74,h:10+i%3*2})));scene.add(fog);
   // ---------------------------------------------------------------- the things: lines in space, and on them a thousand dots at the same distance from each other
   const spread=(l,n)=>{const q=[];let tot=0;for(const p of l){let s=0;for(let i=3;i<p.length;i+=3)s+=Math.hypot(p[i]-p[i-3],p[i+1]-p[i-2],p[i+2]-p[i-1]);q.push(s);tot+=s}const o=new Float32Array(n*3),st=tot/n;let c=0,at=st*.5;for(const p of l)for(let i=3;i<p.length;i+=3){const dx=p[i]-p[i-3],dy=p[i+1]-p[i-2],dz=p[i+2]-p[i-1],d=Math.hypot(dx,dy,dz);while(at<=d&&c<n){const t=at/d;o[c*3]=(p[i-3]+dx*t)/100;o[c*3+1]=(p[i-2]+dy*t)/100;o[c*3+2]=(p[i-1]+dz*t)/100;c++;at+=st}at-=d}while(c<n){for(let j=0;j<3;j++)o[c*3+j]=o[(c-1)*3+j];c++}return o};

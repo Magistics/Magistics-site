@@ -8,14 +8,17 @@ import {weeks,plan} from './week.js';
 import {meant} from './near.js';
 import {crew} from './team.js';
 import {pace} from './pace.js';
+import {again,json as get} from './again.js';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement,cv=$('#c'),wait=ms=>new Promise(r=>setTimeout(r,ms)),still=matchMedia('(prefers-reduced-motion:reduce)');
 // a whole page is a <main>. Only one is open. Its films, its words and its place in the scroll belong to it
 const mains=$$('main'),whole=id=>mains.some(m=>m.dataset.at===id),keep={},films=$$('.film').map(e=>({e,n:e.id,m:e.closest('main'),first:e.closest('main').querySelector('.film')===e,p:0,t:0,v:0,x:$$('#'+e.id+' .t').map(e=>({e,w:e.dataset.w.split(',').map(Number)}))}));
 let missing=0,stage,letters,far,folk=null,crowd=null,W=1,H=1,q=1,open=false,flat=false,intro=0,time=0,last=0,live=null,shown=false,at='',busy=false;const sets={},snd=sound(),mine=()=>films.filter(f=>!f.m.hidden),named=n=>films.find(f=>f.n==n);
 // the end of every page has a scene of its own, and they all share it. s: how far you are in it, in screens. over: it comes right after a film, so that film goes dark first. Else it waits behind the last black words
 const end={e:$('#foot'),n:'foot',x:[],p:0,t:0,v:0,s:-1,max:1,over:false};
-const measure=()=>{H=$('#lvh').offsetHeight||innerHeight;W=root.clientWidth;for(const f of mine()){f.top=f.e.offsetTop;f.len=f.e.offsetHeight-2*H}const l=mine().at(-1),y=end.e.offsetTop;end.over=!!l&&!root.classList.contains('after');end.top=y-H;end.max=end.e.offsetHeight/H;if(stage)stage.size(W,H,q);scroll()};
-const scroll=()=>{let on=false;for(const f of mine()){f.t=f.to(clamp((scrollY-f.top)/f.len));if(scrollY>f.top-40&&scrollY<f.top+f.len+H-70)on=true}if(mine()[0]){end.s=(scrollY-end.top)/H;end.t=clamp((end.s-.55)/(end.max-.15-.55));if(end.s>(end.over?0:.96))on=true}else end.s=-1;root.classList.toggle('film-on',on);root.style.setProperty('--p',(scrollY/Math.max(1,root.scrollHeight-H)).toFixed(4))};
+const measure=()=>{H=$('#lvh').offsetHeight||innerHeight;W=root.clientWidth;for(const f of mine()){f.top=f.e.offsetTop;f.len=f.e.offsetHeight-2*H}const l=mine().at(-1),y=end.e.offsetTop;end.over=!!l&&!root.classList.contains('after');end.top=y-H;end.max=end.e.offsetHeight/H;if(stage)stage.size(W,H,q);const m=mains.find(m=>!m.hidden);parts1=[...m.children,end.e].filter(e=>e.offsetHeight).map(e=>({e,y:e.offsetTop,n:Math.max(1,e.offsetHeight-(e.matches('.film')&&!flat?2*H:0))}));all1=root.scrollHeight;scroll()};
+// where the reader is, so a phone that is turned shows the same moment again: which part, and how far into it
+let parts1=[],all1=0,seat=0;const turn2=()=>{const w=W,y=seat,h=H,P=parts1,all=all1;measure();if(W===w||!P.length||y<2)return;const o=P.findLast(p=>p.y<=y+1)||P[0],n=parts1.find(p=>p.e===o.e);if(n)scrollTo({top:y+h>=all-4?all1:n.y+Math.min(1,(y-o.y)/o.n)*n.n,behavior:'instant'})};
+const scroll=()=>{if(root.clientWidth===W)seat=scrollY;let on=false;for(const f of mine()){f.t=f.to(clamp((scrollY-f.top)/f.len));if(scrollY>f.top-40&&scrollY<f.top+f.len+H-70)on=true}if(mine()[0]){end.s=(scrollY-end.top)/H;end.t=clamp((end.s-.55)/(end.max-.15-.55));if(end.s>(end.over?0:.96))on=true}else end.s=-1;root.classList.toggle('film-on',on);root.style.setProperty('--p',(scrollY/Math.max(1,root.scrollHeight-H)).toFixed(4))};
 // every film: its own times first (data-w), then js/pace.js bends the scroll around the words. n: the length it was made for
 const tune=(f,n=f.made??=+f.e.style.getPropertyValue('--n'))=>{const X=f.x.filter(x=>x.w[3]>0||x.w[2]>0).sort((a,b)=>a.w[1]-b.w[1]),P=pace(X.map(x=>x.hold?[...x.w,x.hold]:x.w),n-1);X.forEach((x,i)=>x.w=P.w[i]);f.to=P.to;f.from=P.from;f.e.style.setProperty('--n',(P.n+1).toFixed(3))};for(const f of films)if(f.n!='spot'&&f.n!='first')tune(f);
 // ---------------------------------------------------------------- Spotlight: the works of the week come from a file. Each one gets a stone, a place in the scroll and its words
@@ -36,16 +39,16 @@ const about=named('first'),one=$('.one'),meet=at=>scrollTo({top:about.top+about.
 const lamps=crew.L.map((p,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',p.name);b.addEventListener('click',()=>meet(crew.mid(i)));p.e.addEventListener('click',()=>flat||meet(crew.mid(i)));return b});one.querySelector('.dots').append(...lamps);$$('#crew li').forEach((e,i)=>e.style.setProperty('--j',i));
 const call=i=>{one._i=i;const p=crew.L[i];lamps.forEach((b,j)=>{b.classList.toggle('on',i===j);b.toggleAttribute('aria-current',i===j)});if(!p)return;const[a,b]=one.querySelectorAll('.ln i');a.textContent=p.a;b.textContent=p.b;one.querySelector('.p').textContent=p.does};
 // ---------------------------------------------------------------- the first scene opens alone; people and the other scenes arrive while someone watches it
-const get=async u=>(await fetch(u)).json(),load={foot:async()=>{const[D,d]=await Promise.all([import('./foot.js'),get('data/wm.json')]);return D.foot(stage,d)},film:async()=>film(stage,letters??=await get('data/letters.json')),
-  doors:async()=>{const[D,l]=await Promise.all([import('./mark.js'),letters??get('data/letters.json')]);return D.mark(stage,letters=l)},
-  wall:async()=>{const[W,n,c]=await Promise.all([import('./wall.js'),get('data/names.json'),get('data/shirt.json').catch(()=>null)]);return W.wall(stage,n,c)},
-  day:async()=>{const[D,l]=await Promise.all([import('./day.js'),get('data/day.json')]);return D.day(stage,l)},
-  lift:async()=>{const[D,l,f]=await Promise.all([import('./lift.js'),get('data/lift.json'),far??=get('data/far.json')]);return D.lift(stage,l,f)},
-  spot:async()=>{const[D,l,f,w]=await Promise.all([import('./spot.js'),get('data/spot.json'),far??=get('data/far.json'),week()]);return D.spot(stage,l,f,w)},
-  first:async()=>{const[D,l,f,m]=await Promise.all([import('./first.js'),get('data/first.json'),far??=get('data/far.json'),get('data/me.json')]);return D.first(stage,l,f,m,crew)},
-  lost:async()=>{const[D,l]=await Promise.all([import('./lost.js'),letters??get('data/letters.json')]),s=D.lost(stage,letters=l);s.miss=miss;s.load=()=>Promise.race([folks().then(()=>move(s)),wait(3000)]);return s}},going={};
+const bring=n=>again(k=>import(`./${n}.js`+(k?'?'+k:''))),far1=()=>far??=get('data/far.json').catch(e=>{far=null;throw e}),load={foot:async()=>{const[D,d]=await Promise.all([bring('foot'),get('data/wm.json')]);return D.foot(stage,d)},film:async()=>film(stage,letters??=await get('data/letters.json')),
+  doors:async()=>{const[D,l]=await Promise.all([bring('mark'),letters??get('data/letters.json')]);return D.mark(stage,letters=l)},
+  wall:async()=>{const[W,n,c]=await Promise.all([bring('wall'),get('data/names.json'),get('data/shirt.json').catch(()=>null)]);return W.wall(stage,n,c)},
+  day:async()=>{const[D,l]=await Promise.all([bring('day'),get('data/day.json')]);return D.day(stage,l)},
+  lift:async()=>{const[D,l,f]=await Promise.all([bring('lift'),get('data/lift.json'),far1()]);return D.lift(stage,l,f)},
+  spot:async()=>{const[D,l,f,w]=await Promise.all([bring('spot'),get('data/spot.json'),far1(),week()]);return D.spot(stage,l,f,w)},
+  first:async()=>{const[D,l,f,m]=await Promise.all([bring('first'),get('data/first.json'),far1(),get('data/me.json')]);return D.first(stage,l,f,m,crew)},
+  lost:async()=>{const[D,l]=await Promise.all([bring('lost'),letters??get('data/letters.json')]),s=D.lost(stage,letters=l);s.miss=miss;s.load=()=>Promise.race([folks().then(()=>move(s)),wait(3000)]);return s}},going={};
 const move=s=>{if(folk&&!s.lived){s.lived=1;s.people(folk)}}; // people move into a scene, once
-let gang;const folks=()=>gang??=import('./people.js').then(async m=>{folk=await m.people(crowd||'data/people.json')});
+let gang;const folks=()=>gang??=bring('people').then(async m=>{folk=await m.people(await(crowd||get('data/people.json')))}).catch(e=>{gang=crowd=null;throw e});
 const need=n=>sets[n]?Promise.resolve(sets[n]):going[n]??=load[n]().then(s=>{sets[n]=s;move(s);return s}).catch(e=>{delete going[n];throw e});
 const SET={'':'film',partners:'wall',events:'day',community:'lift',spotlight:'spot',about:'first',lost:'lost'},ready=s=>Promise.race([stage.r.compileAsync(s.scene,stage.cam),wait(2500)]),full=s=>s.load&&Promise.race([s.load(),wait(4000)]); // full: the pictures of the works are there, or the one person on the page for wrong links
 // times the two heaviest moments of the first scene someone sees, then chooses how sharp this phone can draw
@@ -95,7 +98,9 @@ const T0=document.title;
 // opens one <main> and closes the others. .words: a page that is only text, so no scene, no sound
 // the one button that is always there: what most people come for on this page
 const act=$('#act'),ACT={'':[act.href,act.innerHTML],partners:[$('#write').href,'Write to us'],spotlight:[$('#m-spotlight a[href*="Spotlight"]').href,'Send work']},offer=id=>{const[u,t]=ACT[id]||ACT[''],web=/^http/.test(u);act.href=u;act.innerHTML=t;act.target=web?'_blank':'';act.toggleAttribute('data-mail',!web)};
-const dress=id=>{at=id;offer(id);if(id=='privacy')week().catch(()=>{});if(id=='lost')lose();for(const m of mains)m.hidden=m.dataset.at!==id;const m=mains.find(m=>!m.hidden);document.title=m.dataset.title||T0;root.classList.toggle('steel',id=='partners');root.classList.toggle('words',!mine()[0]);root.classList.toggle('after',!!m.querySelector('.film+.sheet:last-child'));return m};
+const dress=id=>{at=id;offer(id);if(id=='privacy')week().catch(()=>{});if(id=='lost')lose();for(const m of mains)m.hidden=m.dataset.at!==id;const m=mains.find(m=>!m.hidden);document.title=m.dataset.title||T0;root.classList.toggle('steel',id=='partners');root.classList.toggle('words',!mine()[0]);root.classList.toggle('after',!!m.querySelector('.film+.sheet:last-child'));if(flat)pictures(m);return m};
+// without 3D: the first picture of the open page comes at once, the others one after the other, before someone scrolls to them
+let turn=0;const pictures=async m=>{const n=++turn,L=[...m.querySelectorAll('img[loading]'),...$$('#foot img')];for(const i of L){if(n!==turn||navigator.connection?.saveData&&i!==L[0])return;i.loading='eager';if(!i.complete)await Promise.race([new Promise(r=>{i.addEventListener('load',r,{once:true});i.addEventListener('error',r,{once:true})}),wait(6000)])}};
 const show=id=>{closeMenu(true);if(id!==at){keep[at]=scrollY;const m=dress(id);intro=0;m.tabIndex=-1;m.focus({preventScroll:true})}live=null;for(const f of films)words(f)};
 // a part of a page has its own address: #report, #yours, #team
 const parts=$$('.txt[id]'),TEAM={id:'team',closest:()=>about.m},part=n=>n==='team'?TEAM:parts.find(e=>e.id===n),want=()=>{const h=location.hash.slice(1),e=part(h);if(e)return[e.closest('main').dataset.at,e];if(whole(h))return[h];const m=meant(h);return[!m?'':m.lost?'lost':m.page]};
@@ -125,14 +130,24 @@ let taps=0,tt=0,give=0;$$('[data-page]').forEach(a=>{const id=a.dataset.page;if(
 $('#logo').addEventListener('click',e=>{e.preventDefault();clearTimeout(tt);tt=setTimeout(()=>taps=0,1400);if(++taps==1)go('',null);else if(taps==5){taps=0;$('#fps').hidden=!$('#fps').hidden}});
 for(const[n,v]of[['pointerenter',1],['focus',1],['pointerdown',1],['pointerleave',0],['blur',0]])$('#write').addEventListener(n,()=>{clearTimeout(give);give=setTimeout(()=>{if(sets.wall)sets.wall.give=v},v?0:2200)});
 const sb=$('#snd');sb.addEventListener('click',async()=>{const on=await snd.toggle();sb.setAttribute('aria-pressed',on);sb.title='Turn sound '+(on?'off':'on')});document.addEventListener('visibilitychange',()=>snd.hide(document.hidden));
-addEventListener('scroll',()=>{scroll();speak()},{passive:true});let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{measure();speak()},140)});
+addEventListener('scroll',()=>{scroll();speak()},{passive:true});let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{busy?measure():turn2();speak()},140)});
 // ---------------------------------------------------------------- start
 // without 3D the first screen of each page gets a picture of its strongest moment (make/heroes.py), the main button in full words, and a soft light that breathes where the light is (x and y in the picture, phone then laptop)
 const HERO={film:['Join on WhatsApp',63,43,72,30,'People with lamps walk toward the Magistics logo. White light breaks through it, and everything around is red'],day:['Join on WhatsApp',42,32,58,28,'People stand in front of a huge black stone. Light falls through the letters cut into it and spreads over them'],lift:['Join on WhatsApp',60,60,83,72,'Hundreds of lines of light lift a huge black stone out of the water. Every line is held by one person'],spot:['Send your work',50,28,61,16,'Ten black stones in a ring at night. In their middle people hold up lights that write the word Spotlight'],wall:['Write to us',50,40,68,55,'A stone with partner names in steel. The next place glows red and says: your name'],first:['Join on WhatsApp',45,40,61,54,'Eleven people with lamps stand in front of a stone door with 2024 and 2023 on it']};
 const heroes=()=>{for(const f of films){const h=HERO[f.n];if(!h||!f.first&&f.n!='film')continue;const p=f.e.querySelector('picture'),i=p.querySelector('img'),t=f.x[0].e,b=document.createElement('a'),[u]=ACT[{spot:'spotlight',wall:'partners'}[f.n]||''];p.querySelector('source').srcset=`img/hero-${f.n}-w.webp`;i.src=`img/hero-${f.n}.webp`;i.alt=h[5];p.classList.add('hero');
   p.insertAdjacentHTML('beforeend','<i class="glow"></i>');['--x','--y','--xw','--yw'].forEach((k,j)=>p.style.setProperty(k,h[j+1]+'%'));b.className='btn white';b.href=u;b.textContent=h[0];if(/^http/.test(u)){b.target='_blank';b.rel='noopener'}else b.dataset.mail='';t.classList.add('open');t.querySelector('.quick').prepend(b)}
   const top=()=>root.classList.toggle('top',scrollY<H*.55);addEventListener('scroll',top,{passive:true});top()};
-const plain=why=>{if(flat)return;console.warn('still pictures:',why);flat=true;root.classList.add('flat');root.classList.remove('loading');$('#load')?.remove();heroes();$$('.still').forEach(i=>i.loading='eager');week().catch(()=>{});const[id,to]=want();if(id&&id!==at&&whole(id))go(id,null,true,to);else if(to)reach(to,'instant')};
+// the layout of the short version. A picture and its words stand together (.row), words without a picture stand next to each other (.list), and the works of the week are a wall (.works). On a phone the rows are one column again
+const box=(c,...e)=>{const d=document.createElement('div');d.className=c;d.append(...e);return d};
+const order=f=>{if(f.laid)return;f.laid=true;const pin=f.e.querySelector('.pin'),L=[...pin.children].filter(e=>e.matches('.shot,.t')&&e!==f.x[0].e&&!e.hidden&&!e.matches('.one'));let row=null,list=null,wall=null;
+  L.forEach((e,i)=>{const next=L[i+1];
+    if(e.matches('.wk')){wall??=pin.insertBefore(box('works'),e);wall.append(box('piece',e,next));row=list=null;return}
+    if(e.parentNode.className==='piece')return;
+    if(e.matches('.shot')){list=null;row=box('tx');e.before(box('row'));e.previousSibling.append(e,row);return}
+    if(e.matches('.wall')){row=list=null;return}
+    if(row){row.append(e);if(row.children.length>2)row.parentNode.classList.add('many');return}
+    if(e.matches('.cap')||f.n=='doors'&&next){if(!list){list=box('list');e.before(list)}list.append(e);return}list=null})};
+const plain=why=>{if(flat)return;console.warn('still pictures:',why);flat=true;root.classList.add('flat');root.classList.remove('loading');$('#load')?.remove();heroes();for(const f of films)if(f.n!='spot')order(f);week().catch(()=>{}).then(()=>{order(spot);pictures(mains.find(m=>!m.hidden))});pictures(mains.find(m=>!m.hidden));const[id,to]=want();if(id&&id!==at&&whole(id))go(id,null,true,to);else if(to)reach(to,'instant')};
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();plain('context lost')});
 // the phone took the graphics away (another app needed it) and gave it back: open again, once
 cv.addEventListener('webglcontextrestored',()=>{try{if(sessionStorage.again)return;sessionStorage.again=1}catch(e){return}location.reload()});
@@ -148,7 +163,7 @@ const start=async()=>{const t0=performance.now(),[id,to]=want();tidy(id,to);if(s
   if(id)dress(id);const f=mine()[0];
   try{stage=new Stage(cv);stage.r.debug.onShaderError=(gl,p,v,f)=>{console.error('shader',gl.getShaderInfoLog(v),gl.getShaderInfoLog(f),gl.getProgramInfoLog(p));if(++missing>2)plain('shaders')};
     if(f){const S=await need(f.n);await full(S);measure();f.p=f.t;await Promise.race([stage.r.compileAsync(S.scene,stage.cam),wait(5000)]);await gauge(S,f.n);S.update(f.p,1,.016);stage.draw(S,1)}await document.fonts.load('290 40px "Anek Latin Variable"').catch(()=>{})}catch(e){console.error(e);return plain(e&&e.message)}
-  if(f&&!gang){crowd=fetch('data/people.json').then(r=>r.json());crowd.catch(()=>crowd=null)}const left=1950-(performance.now()-t0);if(left>0)await wait(left);if(flat)return;last=performance.now();requestAnimationFrame(frame);root.classList.remove('loading');measure();if(to)reach(to,'instant');speak();enter().then(warm)};
+  if(f&&!gang){crowd=get('data/people.json');crowd.catch(()=>crowd=null)}const left=1950-(performance.now()-t0);if(left>0)await wait(left);if(flat)return;last=performance.now();requestAnimationFrame(frame);root.classList.remove('loading');measure();if(to)reach(to,'instant');speak();enter().then(warm)};
 setTimeout(()=>{if(root.classList.contains('loading'))plain('took too long')},16000);
 start();
 // outside magistics.in there is a way to look at the page for wrong links

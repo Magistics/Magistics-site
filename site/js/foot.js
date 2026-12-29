@@ -1,11 +1,12 @@
 // The end of every page: our name as nine giant stones in still black water, a line of light set into each one, people with lamps at their feet, and the last red light behind them.
 // The scene itself (stones split by a program, granite, thousands of real shadows and reflections) is worked out once by a film renderer, make/night/scene.py, and saved as layers: what is always there, and the light of every letter and of the lamps on its own.
 // Here the layers are put together again, sharp on any phone, and everything that moves is live: which letter is lit, the water, sparks, mist, dust, the glow, the colours, and a camera that leans a little.
+import {image,json} from './again.js';
 import {THREE,V2,V3,ss,lerp,clamp} from './util.js';
 import {U,dust,mist,lamp,dark} from './world.js';
 import {bits} from './people.js';
-const picture=(src,grey)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const t=new THREE.Texture(i);t.format=grey?THREE.RedFormat:THREE.RGBAFormat;t.colorSpace=THREE.NoColorSpace;t.generateMipmaps=false;t.minFilter=t.magFilter=THREE.LinearFilter;t.needsUpdate=true;t.unpackAlignment=1;ok(t)};i.onerror=no;i.src=src});
-const plate=async n=>{const[J,...T]=await Promise.all([fetch(`img/night/${n}.json`).then(r=>r.json()),picture(`img/night/${n}.webp`),...[1,2,3,4].map(k=>picture(`img/night/${n}-${k}.webp`,1))]);return{J,T}};
+const picture=(src,grey)=>image(src).then(i=>{const t=new THREE.Texture(i);t.format=grey?THREE.RedFormat:THREE.RGBAFormat;t.colorSpace=THREE.NoColorSpace;t.generateMipmaps=false;t.minFilter=t.magFilter=THREE.LinearFilter;t.needsUpdate=true;t.unpackAlignment=1;return t});
+const plate=async n=>{const[J,...T]=await Promise.all([json(`img/night/${n}.json`),picture(`img/night/${n}.webp`),...[1,2,3,4].map(k=>picture(`img/night/${n}-${k}.webp`,1))]);return{J,T}};
 export const foot=async(stage,d)=>{const scene=new THREE.Scene(),haze=dust(160,40,1),spray=bits(120,{w:.022,c:[1.5,.95,.80],d:[1.2,.16,.10],tail:.05}),spit=bits(40,{w:.012,c:[.80,.84,.9],tail:.03}),on=new Float32Array(9),hot=new Float32Array(9),rings=Array.from({length:8},()=>new THREE.Vector4(0,0,-1,0));
   const u={tB:{value:null},tL:{value:[null,null,null,null]},uMax:{value:V3(3,36,60)},uTop:{value:0},uHy:{value:.6},uAs:{value:V2(1,1)},uF:{value:1},uEye:{value:1.75},uYaw:{value:V2(0,1)},uCam:{value:V3()},uOn:{value:on},uHot:{value:hot},uLamp:{value:1},uLean:{value:0},uRing:{value:rings},uNear:{value:.08},uFar:{value:4000},uUp:{value:0}};
   const sheet=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:{...u,uT:U.uT,tW:U.tW,tN:U.tN},vertexShader:`varying vec2 vQ;void main(){vQ=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}`,fragmentShader:`varying vec2 vQ;uniform sampler2D tB,tL[4],tW,tN;uniform vec3 uMax,uCam;uniform vec2 uAs,uYaw;uniform float uUp,uTop,uHy,uF,uEye,uOn[9],uHot[9],uLamp,uLean,uNear,uFar,uT;uniform vec4 uRing[8];

@@ -228,3 +228,34 @@ h1 .bar{animation:bare 1.5s cubic-bezier(.6,0,.2,1) .55s backwards}
 /* what brands ask first, at the end of Partners */
 .facts dl{margin:0}.facts dl>div{padding:20px 0 18px;border-top:1px solid var(--ln)}.facts dt{font-weight:270;font-stretch:112%;font-size:clamp(46px,14vw,92px);line-height:.95;letter-spacing:-.035em;color:var(--wh);font-variant-numeric:tabular-nums}.facts dd{margin:8px 0 0;max-width:33em;font-size:18px;text-wrap:pretty}.facts .acts{margin-top:26px}
 @media(min-width:800px){.facts dl>div{display:grid;grid-template-columns:minmax(300px,.72fr) 1fr;gap:40px;align-items:center;padding:22px 0 20px}.facts dd{margin:0}}
+/* one left line for everything: the parts between the films and the footer start where the titles start */
+@media(min-width:800px){#say .in,.past .in{padding-inline:var(--g)}#say .in>*,.past .in>*{max-width:1480px}#foot .in{max-width:none}.say{max-width:15.5em!important}}
+#foot li a{min-width:44px}
+/* the short version, layout. The rows are made in order() in js/main.js. Phone: one column. From 700 px: words left, picture right up to the edge */
+.flat #film .t.cap,.flat #film .t.walk{display:none}
+.flat #say .in{min-height:0;display:block}.flat #say,.flat #say .say{min-height:0}.flat #say .in,.flat .past .in{padding-block:clamp(56px,9vh,112px)}
+.flat .quick .lnk{min-height:44px;box-sizing:border-box}
+.flat .row,.flat .tx,.flat .list{display:contents}
+.flat .works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 14px;position:relative;z-index:2;margin-top:8px}.flat .piece{display:flex;flex-direction:column}.flat .piece .shot.wk{margin:0}.flat .piece .shot.wk img{width:100%;height:auto;max-height:none;aspect-ratio:4/5;object-fit:contain;object-position:0 100%}
+.flat .piece .t{margin-top:12px}.flat .piece .h,.flat .piece .vh{font-size:19px;line-height:1.1;letter-spacing:-.01em}.flat .piece .p{font-size:15px;margin-top:4px}.flat .piece .acts{margin-top:2px}.flat .piece .ln{display:inline;white-space:normal;padding:0;margin:0}.flat .piece .ln i{display:inline}
+@media(min-width:700px){.flat .pin{gap:clamp(56px,6.4vw,112px)}
+.flat .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(28px,5vw,96px);align-items:center;margin-right:calc(var(--g)*-1);position:relative;z-index:2}.flat .row .shot{grid-area:1/2;margin:0}.flat .row .shot img{height:auto;aspect-ratio:16/11;max-height:calc(var(--H)*.84);object-position:50% 40%}
+.flat .tx{grid-area:1/1;display:flex;flex-direction:column;gap:clamp(36px,4.4vw,64px);container-type:inline-size}.flat .tx .h{font-size:clamp(28px,11cqw,68px)}.flat .tx .h.big{font-size:clamp(26px,9.2cqw,58px)}.flat .tx .h.huge{font-size:clamp(56px,24cqw,140px)}.flat .tx .vh{font-size:clamp(28px,10.4cqw,60px)}
+.flat .row.many{align-items:start}.flat .row.many .shot{position:sticky;top:max(84px,calc(var(--H)*.12))}
+.flat .list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(24px,3vw,48px);position:relative;z-index:2}.flat #doors .list{grid-template-columns:repeat(2,minmax(0,1fr))}.flat .list .t{border-top:1px solid var(--ln);padding-top:20px}.flat .list .h{font-size:clamp(28px,3.4vw,48px)}.flat .list .vh{font-size:clamp(21px,2.3vw,36px)}
+.flat .works{grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 20px}}
+@media(min-width:700px) and (orientation:portrait){.flat .row .shot img{aspect-ratio:5/6}}
+@media(min-width:900px){.flat .row{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.flat .works{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:1200px){.flat #doors .list{grid-template-columns:repeat(4,minmax(0,1fr))}.flat #doors .list .h{font-size:clamp(28px,2.7vw,48px)}}
+@media(min-width:800px) and (orientation:landscape){.flat #wall .open .h,.flat #lift .open .h{font-size:clamp(48px,min(6.3vw,14vh),116px)}.flat #doors .pin{padding-top:calc(var(--H)*.52)}}
+/* a phone held sideways: the footer is as tall as its links and the name in light need */
+@media(max-height:500px) and (orientation:landscape){.flat #foot .pin,.words #foot .pin{height:auto}.flat #foot .in,.words #foot .in{height:auto;min-height:max(530px,calc(var(--H) + 140px))}.flat #foot .legal,.words #foot .legal{margin-top:auto}.flat .night img,.words .night img{top:auto;height:var(--H);-webkit-mask:linear-gradient(transparent,#000 34%);mask:linear-gradient(transparent,#000 34%)}}
+/* a phone sideways is 560 to 799 px wide: the footer stands in columns like on a laptop, and the light in the first picture sits where the wide picture has it */
+@media(min-width:560px) and (max-width:799px) and (orientation:landscape){#foot nav{grid-template:"pg jo fo ma" auto "pg jo fo hi" 1fr/auto auto auto 1fr;gap:0 clamp(18px,3.4vw,30px)}.jo,.ma{margin:0}.pg ul{display:grid;grid-template:repeat(3,auto)/auto auto;grid-auto-flow:column;gap:0 20px}#foot .pg a{font-size:20px}.hi{margin-top:0}.hi h2,.ma h2{position:static;width:auto;height:auto;clip-path:none}#foot .mail a{font-size:14.5px}.hero .glow{left:var(--xw);top:var(--yw);width:70vw;height:46vw}
+.flat .film:first-child .pin::before{background:linear-gradient(rgba(5,5,6,.5),transparent 15%),linear-gradient(90deg,rgba(5,5,6,.66),rgba(5,5,6,.34) 28%,transparent 50%),linear-gradient(transparent 58%,rgba(5,5,6,.5) 86%,var(--bk))}.flat #wall .open .h,.flat #lift .open .h{font-size:44px}.flat .open .h,.flat .open .vh{font-size:50px}.flat #spot .hero .still{object-position:50% 0}}
+@media(min-width:560px) and (max-width:659px) and (orientation:landscape){#foot nav{grid-template:"pg jo fo" auto "ma ma hi" auto/auto auto 1fr;gap:6px 30px}#foot .hi h2{white-space:nowrap}.flat #foot .in,.words #foot .in{min-height:calc(var(--H) + 230px)}}
+/* pages and titles that only get the focus from the program show no frame */
+[tabindex="-1"]:focus-visible{outline:none}
+
+/* sideways the logo in the menu is too small for its names. The list next to it says them */
+@media(max-height:480px) and (orientation:landscape){.tags{display:none}}

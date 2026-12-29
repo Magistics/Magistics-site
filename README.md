@@ -68,7 +68,7 @@ It opens from the menu and from the ABOUT stone on Home. Scrolling goes back in 
 
 He is always the one in the light kurta, like in his photo.
 
-Someone new in the team: one more line in index.html (the list with id="crew") and three pictures in img/team: name.webp (640 x 640, on black), name-n.webp (320 x 320, which way each part faces) and name-s.webp (the face for the wall). The scripts in make/team make them from a photo. The film gets longer by itself.
+Order of the team: he first, then everyone whose role starts with "Leads" by first name, then the others by first name. Someone new in the team: one more line in index.html (the list with id="crew") and three pictures in img/team: name.webp (640 x 640, on black), name-n.webp (320 x 320, which way each part faces) and name-s.webp (the face for the wall). The scripts in make/team make them from a photo. The film gets longer by itself.
 
 ## The end of every page
 MAGISTICS as nine giant split stones in still black water, a line of light set into each one, people with lamps at their feet. Letter after letter lights up, red first, then white. A finger on a letter makes it flare, a finger on the water makes rings. The links are there at once. Text pages and phones without 3D show a picture of it (img/foot.webp).
@@ -172,6 +172,14 @@ It was checked against the site on 26 December 2026: a visit to every page, with
 **The sound icon** stands in the top bar left of that button (`#snd` in index.html). It is drawn only in the directions of the logo: upright, level and its slope. A line through it = off, moving lines = on. Pages without sound (the short version, the two text pages) do not show it. `test/bar.py out.jpg` checks the bar on every page and size.
 
 **Short version**: the same words with still pictures (`.flat`), for who wants to read and go. Someone who chose it also has `.short`, kept in the browser until the tab is closed. `test/short.py` walks through it.
+
+**Layout of the short version.** `order()` in `js/main.js` puts a picture and its words into one `.row`, words without a picture into a `.list`, and the works of the week into `.works`. The look is at the end of `site.css`. Below 700 px everything is one column (works: two). From 700 px words stand left and pictures right. `test/space.py dir [WxH ...]` measures every page on every size: gaps, line lengths, small text, small tap areas, overlaps, anything cut off.
+
+**Weak network.** Nothing is asked for only once: the script in the head of `index.html` does it for `<img>`, style sheet, typeface and program, `js/again.js` for everything the 3D needs. `test/drop.py full` and `test/drop.py short` let the first request of every file fail. Nothing may stay empty.
+
+**Pictures stay in the browser for a day** (`vercel.json`). A picture that gets replaced needs a new name, or some visitors see the old one until the next day.
+
+**A restless visitor**: `test/roam.py` opens every page by menu, links, back and reload, turns the phone, and takes the graphics away.
 
 **First screens of the short version**: `HERO` in `js/main.js` (button, place of the light, text for screen readers), pictures from `make/heroes.py` as `img/hero-*.webp`.
 
