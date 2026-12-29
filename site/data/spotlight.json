@@ -1,4 +1,6 @@
 {"example":true,
+"send":"",
+"vote":"",
 "week":"Dummy week",
 "works":[
 {"title":"Dummy work 1","name":"Dummy name","domain":"Any domain","link":"","image":"img/dummy-1.webp"},

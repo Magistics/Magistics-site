@@ -5,7 +5,8 @@ import {cut,stone,steelWord,shade,inkAt,rubble} from './stone.js';
 import {sparks,bits} from './people.js';
 export const SPOT=V3(0,1.25,150); // the one spot, at eye level
 export const K={events:1.9,community:1.35,partners:.9,about:.5};
-export const WORDS={events:{x:-13.4,y:11.6,h:3.58,turn:SLOPE},community:{x:19.2,y:34.2,h:.924,turn:0},partners:{x:25.9,y:16.5,h:2.56,turn:Math.PI/2},about:{x:5.6,y:2.6,h:1.2,turn:0}};
+// where each name sits on its stone: the same space to every edge next to it (events 1.76 m, community 1.16, partners 2.81, about 2.02)
+export const WORDS={events:{x:-13.43,y:11.3,h:3.58,turn:SLOPE},community:{x:19.64,y:34.98,h:.924,turn:0},partners:{x:25.9,y:14.05,h:2.3,turn:Math.PI/2},about:{x:3.44,y:2.77,h:1.5,turn:0}};
 // the four stones, at any size
 export const quarry=(letters,ks=K,under=2.5)=>{const S={};for(const n in ks){const k=ks[n],P=metres(PIECES[n]).map(([x,y],i,a)=>{if(y>.01||!under)return[x,y];const slant=[a[(i+1)%a.length],a[(i+a.length-1)%a.length]].some(b=>b[1]>.01&&Math.abs(b[0]-x)>.1);return[slant?x-under/Math.tan(SLOPE):x,-under]}),T=n=='about'?7:6,w=WORDS[n],m=stone(cut(P,T,k),{ink:shade(letters[n]),inkAt:inkAt(letters[n],w)}),s=steelWord(letters[n],{...w,z:Math.min(.42/k,w.h*.13),k});m.add(s);m.scale.setScalar(k);m.word=s;m.layers.enable(1);s.layers.enable(2);S[n]=m}return S};
 // a spot on a word: u along it, v up (1000 is the height of a capital), off metres in front of the stone

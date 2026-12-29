@@ -171,6 +171,12 @@ It was checked against the site on 26 December 2026: a visit to every page, with
 
 **Short version**: the same words with still pictures (`.flat`), for who wants to read and go. Someone who chose it also has `.short`, kept in the browser until the tab is closed. `test/short.py` walks through it.
 
+**First screens of the short version**: `HERO` in `js/main.js` (button, place of the light, text for screen readers), pictures from `make/heroes.py` as `img/hero-*.webp`.
+
+**Names inside the logo**: on the stones `WORDS` in `js/film.js`, in the menu `.tags` in index.html. Both sit with the same space to every edge next to them. After a change run `make/stills.py home`, `make/stills.py lost`, `make/heroes.py film` and `make/share.py site/share.jpg`.
+
+**The two Google Forms**: put the links into `"send"` and `"vote"` in `site/data/spotlight.json`. Then every Send button opens the form, a Vote button shows up, and the privacy page says that Google stores the answers.
+
 ## The works of a week
 **Right now ten dummies hang there**, Dummy work 1 to 10, so everyone can see how it works. `"example": true` in the file makes the page say that they are dummies. When real works come in, put them in their place, take out `"example": true` and the dummy past week, and delete `site/img/dummy-*.webp`. With no works at all the page shows one open place, YOUR WORK.
 
