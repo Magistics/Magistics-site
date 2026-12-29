@@ -59,10 +59,10 @@ It opens from the menu and from the PARTNERS stone on Home.
 It opens from the menu and from the ABOUT stone on Home. Scrolling goes back in time and then forward again.
 1. HOW IT STARTED: a raw block, as high as a house with eleven floors, not cut yet. 2026 stands on it in steel. A finger moves the light over the rock.
 2. A red line runs around the year before, the raw layer lets go and slides into the water along the slope. What is left has the same shape and is about half as big: 2025. The same again for 2024 and 2023. Fewer people each time: everyone, a community, six friends, one.
-3. SOMETHING OF MY OWN: the last piece is as tall as a door. It is the ABOUT piece of the logo, the first stone.
-4. HI, I'M ABHIRUP: he sees himself in the polished stone. It is his photo, placed as far behind the stone as he stands in front of it, and the lamp lights it. A finger moves the lamp.
-5. ONE PERSON, SIX OF US, A COMMUNITY, A BRAND EVERYONE CAN BELONG TO: the layers come back out of the water, one after the other, and the people with them.
-6. THEY RUN IT WITH ME: the team steps out of the crowd, each with a lamp. You walk through between them to the first stone, and it shows one face after another, in the same light and size as his. The small lamps under the name jump to a person.
+3. SOMETHING OF HIS OWN: the last piece is as tall as a door. It is the ABOUT piece of the logo, the first stone.
+4. MEET ABHIRUP: he sees himself in the polished stone. It is his photo, placed as far behind the stone as he stands in front of it, and the lamp lights it. A finger moves the lamp.
+5. ONE PERSON, A TEAM OF SIX, A COMMUNITY, A BRAND EVERYONE CAN BELONG TO: the layers come back out of the water, one after the other, and the people with them.
+6. THEY RUN IT TOGETHER: the team steps out of the crowd, each with a lamp. You walk through between them to the first stone, and it shows one face after another, in the same light and size as his. The small lamps under the name jump to a person.
 7. SIDE BY SIDE: all twelve on one wall with their names. A tap on a face goes back to that person. The address #team opens this part.
 8. THE NEXT LAYER IS STILL OPEN: red lines draw 2027 around the whole block. One button: join on WhatsApp.
 
@@ -151,7 +151,7 @@ It was checked against the site on 26 December 2026: a visit to every page, with
 | Lines of light, the crowd far away | `js/rays.js` |
 | Partners film: names, metal, camera, the four ways, the open place | `js/wall.js` (tables ROWS, FLOW, WAY, MOOD, POST) |
 | About film: the block and its layers, the people of each year, light, camera, his photo | `js/first.js` (tables CUTS, WAY, SUN, SWEEP, LAMP, HE, WHO, THERE) |
-| About, the words and their times | `make/about.py` writes them into `index.html` |
+| About, the words and their times | `index.html`. A narrator tells the story, never "I" or "we". (`make/about.py` made the first version, before the team was in it, and stops by itself now) |
 | The page for wrong links: the missing stone, the sun, the people, the lamps, camera | `js/lost.js`. IN = when the stone is back in its place |
 | Names people type, and what they open | `js/near.js` |
 | The plain page the host shows for a moment | `404.html` |
@@ -227,11 +227,11 @@ Two ways to put in real works.
 A new word on the floor works the same way: its letters in `make/day.py` (light), one more line in HOURS. The stone has room for four rows.
 
 ## About: a new year, another photo, the team
-**A new year.** 2027 is only red lines until it is over. Then: add 2028 to YEARS in `make/first.py` and run it (same tools as above), add 2027 to YEARS and a size to SIZE in `js/first.js`, give it a line in CUTS and a stop for the camera in WAY, and its words in `make/about.py`.
+**A new year.** 2027 is only red lines until it is over. Then: add 2028 to YEARS in `make/first.py` and run it (same tools as above), add 2027 to YEARS and a size to SIZE in `js/first.js`, give it a line in CUTS and a stop for the camera in WAY, and its words in `index.html`.
 
 **Another photo.** Put it at `make/face/src.jpg` and delete `mask.png` and `fore.png` next to it. `lm.json` holds 478 points of the face, from the free MediaPipe face model. Then run `python make/face.py`. It cuts him out and works out which way each part of the face looks, so the lamp can light it.
 
-**The team.** One line stands there now, without names: search for "A whole team" in `make/about.py`. The scene has a calm moment at screens 24 to 25 for names and faces.
+**The team.** The list with `id="crew"` in `index.html`. The sentence under a face is made from the role: "Leads Tech" becomes "Atrika leads tech.", "Tech" becomes "Rahul works on tech." (`says` in `js/team.js`).
 
 The facts on this page come from his own words and from his article Birth of Magistics on abhirupdatta.in.
 

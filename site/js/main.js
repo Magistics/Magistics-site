@@ -6,7 +6,7 @@ import {outline,under} from './stone.js';
 import {sound} from './sound.js';
 import {weeks,plan} from './week.js';
 import {meant} from './near.js';
-import {crew} from './team.js';
+import {crew,says} from './team.js';
 import {pace} from './pace.js';
 import {again,json as get} from './again.js';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement,cv=$('#c'),wait=ms=>new Promise(r=>setTimeout(r,ms)),still=matchMedia('(prefers-reduced-motion:reduce)');
@@ -139,7 +139,7 @@ const heroes=()=>{for(const f of films){const h=HERO[f.n];if(!h||!f.first&&f.n!=
   const top=()=>root.classList.toggle('top',scrollY<H*.55);addEventListener('scroll',top,{passive:true});top()};
 // the layout of the short version. A picture and its words stand together (.row), words without a picture stand next to each other (.list), and the works of the week are a wall (.works). On a phone the rows are one column again
 const box=(c,...e)=>{const d=document.createElement('div');d.className=c;d.append(...e);return d};
-const order=f=>{if(f.laid)return;f.laid=true;const pin=f.e.querySelector('.pin'),L=[...pin.children].filter(e=>e.matches('.shot,.t')&&e!==f.x[0].e&&!e.hidden&&!e.matches('.one'));let row=null,list=null,wall=null;
+const order=f=>{if(f.laid)return;f.laid=true;if(f===about)$$('#crew li').forEach(e=>e.querySelector('i').textContent=says(e));const pin=f.e.querySelector('.pin'),L=[...pin.children].filter(e=>e.matches('.shot,.t')&&e!==f.x[0].e&&!e.hidden&&!e.matches('.one'));let row=null,list=null,wall=null;
   L.forEach((e,i)=>{const next=L[i+1];
     if(e.matches('.wk')){wall??=pin.insertBefore(box('works'),e);wall.append(box('piece',e,next));row=list=null;return}
     if(e.parentNode.className==='piece')return;
